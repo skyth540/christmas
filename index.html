@@ -237,7 +237,7 @@ const stale=!best||(Date.now()/1000-bestT>6*3600);
 if(S.ts&&(!remote||S.ts>remote.v)){lastSent='';live=true;await pushNow()}else if(stale&&S.ts){await publish(S.ts)}
 lastSent=JSON.stringify(snapOf())};
 (async()=>{note('Loading shared plan…');try{await sync();live=true;note('Synced for everyone')}catch(e){live=true;note('Offline: changes saved on this device');}
-const listen=()=>{const es=new EventSource(NT+'/sse?since='+Math.floor(Date.now()/1000));es.onmessage=async ev=>{try{const m=JSON.parse(ev.data);const o=await parseMsg(m.message);if(o&&o.v>(S.ts||0)){adopt(o);render();note('Synced for everyone')}}catch(e){}};es.onopen=()=>note('Synced for everyone')};listen();
+const listen=()=>{const es=new EventSource(NT+'/sse?since='+Math.floor(Date.now()/1000));es.onmessage=async ev=>{try{const m=JSON.parse(ev.data);const o=await parseMsg(m.message);if(o&&o.v>(S.ts||0)){adopt(o);render();note('Synced for everyone')}}catch(e){}};es.onopen=()=>note('Synced for everyone')};if(window.EventSource)listen();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync().then(()=>note('Synced for everyone')).catch(()=>{})})})();
 
 const dayOf=e=>(e.id in S.mv)?S.mv[e.id]:e.d;
@@ -361,21 +361,23 @@ const FILL={'c-xmas':'FFF4CCCC','c-ss':'FFDDEBF7','c-ly':'FFFFF2CC','c-conf':'FF
 const buildXlsx=async()=>{const wb=new XL.Workbook();const W=DAYS.filter(d=>d.on),n=W.length;
 const ws=wb.addWorksheet('Christmas 2026',{pageSetup:{orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:1},views:[{showGridLines:false,state:'frozen',xSplit:1,ySplit:3}]});
 const thin=c=>({style:'thin',color:{argb:c}}),blk=thin('FF000000'),soft=thin('FFBFBFBF');
-ws.getColumn(1).width=10;for(let c=2;c<=n+1;c++)ws.getColumn(c).width=15;
+ws.getColumn(1).width=10;for(let c=2;c<=n+1;c++)ws.getColumn(c).width=19;
 const t=ws.getCell(1,1);t.value='San Antonio Christmas 2026 with the Petersons';t.font={name:'Calibri',size:11};
 ws.getRow(2).height=34;
 W.forEach((d,i)=>{const a=ws.getCell(2,i+2);a.value=d.dt.toLocaleDateString('en-US',{weekday:'long'})+'\n'+d.dt.getDate()+'-'+d.dt.toLocaleDateString('en-US',{month:'short'});a.font={name:'Calibri',bold:true,size:11};a.alignment={horizontal:'center',vertical:'middle',wrapText:true};a.border={top:blk,bottom:blk,left:blk,right:blk}});
 const fillOf=f=>({type:'pattern',pattern:'solid',fgColor:{argb:f}});
-const put=(r1,r2,c,txt,f)=>{if(r2>r1)ws.mergeCells(r1,c,r2,c);const x=ws.getCell(r1,c);x.value=txt;x.fill=fillOf(f);x.alignment={wrapText:true,vertical:'middle',horizontal:'center'};x.font={name:'Calibri',size:10};x.border={top:soft,bottom:soft,left:soft,right:soft};const lines=String(txt).split('\n').reduce((n,l)=>n+Math.max(1,Math.ceil(l.length/17)),0),need=lines*13+6,span=r2-r1+1;for(let r=r1;r<=r2;r++){const row=ws.getRow(r);row.height=Math.max(row.height||16,need/span)}};
+const RT={t:{name:'Calibri',size:10,bold:true,color:{argb:'FF1F1F1F'}},m:{name:'Calibri',size:9,color:{argb:'FF6B6B6B'}},n:{name:'Calibri',size:9,italic:true,color:{argb:'FF333333'}}};
+const runs=parts=>{const out=[];parts.forEach((p,i)=>{if(i)out.push({text:'\n\n',font:RT.m});p.forEach((q,j)=>out.push({text:(j?'\n':'')+q[1],font:RT[q[0]]}))});return out};
+const put=(r1,r2,c,parts,f)=>{if(r2>r1)ws.mergeCells(r1,c,r2,c);const x=ws.getCell(r1,c);const rr=runs(parts);x.value={richText:rr};const txt=rr.map(r=>r.text).join('');x.fill=fillOf(f);x.alignment={wrapText:true,vertical:'top',horizontal:'left',indent:1};x.border={top:soft,bottom:soft,left:soft,right:soft};const lines=String(txt).split('\n').reduce((n,l)=>n+Math.max(1,Math.ceil(l.length/20)),0),need=lines*13+8,span=r2-r1+1;for(let r=r1;r<=r2;r++){const row=ws.getRow(r);row.height=Math.max(row.height||16,need/span)}};
 const R0=4,SL=(H1-H0)*2;
 for(let k=0;k<SL;k++){const x=H0+k/2,r=ws.getRow(R0+k);r.height=16;if(k%2===0){const c=r.getCell(1);c.value=fmt(x).replace(/^(\d+)( )/,'$1:00 ');c.font={name:'Calibri',size:9,bold:true};c.alignment={vertical:'top',horizontal:'right'}}}
 ws.getCell(3,1).value='All day';ws.getCell(3,1).font={name:'Calibri',size:9,bold:true};ws.getCell(3,1).alignment={vertical:'middle',horizontal:'right'};ws.getRow(3).height=18;
 W.forEach((d,i)=>{const c=i+2;
-const ad=[...Object.values(S.blk).filter(b=>b.d===d.key&&b.s==='all').map(b=>({t:b.label+(b.notes?' — '+b.notes:''),f:TY[b.ty||'busy'][1]})),...E.filter(e=>onCal(e)&&dayOf(e)===d.key&&stOf(e)==null).map(e=>({t:e.t,f:FILL[cls(e)]}))];
-let it=[...E.filter(e=>onCal(e)&&dayOf(e)===d.key&&stOf(e)!=null).map(e=>({s:stOf(e),e:Math.min(stOf(e)+duOf(e),H1),txt:e.s+'\n'+fmtT(stOf(e))+(e.w&&!e.c?'\n'+e.w.split(' · ')[0]:''),f:FILL[cls(e)]})),...Object.values(S.blk).filter(b=>b.d===d.key&&b.s!=='all').map(b=>({s:+b.s,e:Math.max(+b.e,+b.s+.5),txt:b.label+(b.notes?'\n'+b.notes:''),f:TY[b.ty||'busy'][1]}))].sort((x,y)=>x.s-y.s);
-const cl=[];it.forEach(o=>{const L=cl[cl.length-1];if(L&&o.s<L.e){L.e=Math.max(L.e,o.e);L.txt+='\n\n'+o.txt}else cl.push({...o})});
-let used=-1;cl.forEach(o=>{let r1=R0+Math.round((o.s-H0)*2),r2=R0+Math.ceil((o.e-H0)*2)-1;if(r1<=used)r1=used+1;if(r2<r1)r2=r1;put(r1,r2,c,o.txt,o.f);used=r2});
-if(ad.length)put(3,3,c,ad.map(x=>x.t).join('\n'),ad[0].f)});
+const ad=[...Object.values(S.blk).filter(b=>b.d===d.key&&b.s==='all').map(b=>({p:[['t',b.label],...(b.notes?[['n',b.notes]]:[])],f:TY[b.ty||'busy'][1]})),...E.filter(e=>onCal(e)&&dayOf(e)===d.key&&stOf(e)==null).map(e=>({p:[['t',e.t]],f:FILL[cls(e)]}))];
+let it=[...E.filter(e=>onCal(e)&&dayOf(e)===d.key&&stOf(e)!=null).map(e=>({s:stOf(e),e:Math.min(stOf(e)+duOf(e),H1),p:[['t',e.s],['m',fmtT(stOf(e))+' – '+fmtT(Math.min(stOf(e)+duOf(e),H1))],...(e.w&&!e.c?[['m',e.w.split(' · ')[0]]]:[])],f:FILL[cls(e)]})),...Object.values(S.blk).filter(b=>b.d===d.key&&b.s!=='all').map(b=>({s:+b.s,e:Math.max(+b.e,+b.s+.5),p:[['t',b.label],['m',fmt(+b.s)+' – '+fmt(Math.max(+b.e,+b.s+.5))],...(b.notes?[['n',b.notes]]:[])],f:TY[b.ty||'busy'][1]}))].sort((x,y)=>x.s-y.s);
+const cl=[];it.forEach(o=>{const L=cl[cl.length-1];if(L&&o.s<L.e){L.e=Math.max(L.e,o.e);L.parts.push(o.p)}else cl.push({...o,parts:[o.p]})});
+let used=-1;cl.forEach(o=>{let r1=R0+Math.round((o.s-H0)*2),r2=R0+Math.ceil((o.e-H0)*2)-1;if(r1<=used)r1=used+1;if(r2<r1)r2=r1;put(r1,r2,c,o.parts,o.f);used=r2});
+if(ad.length)put(3,3,c,ad.map(x=>x.p),ad[0].f)});
 return wb.xlsx.writeBuffer()};
 document.getElementById('xl').addEventListener('click',async()=>{const b=document.getElementById('xl');if(!XL||!DL){b.textContent='Export unavailable here';return}
 try{const buf=await buildXlsx();await DL.save({filename:'San Antonio Christmas 2026.xlsx',data:buf})}catch(e){if(e&&e.code&&e.code!=='declined')b.textContent='Export failed — try again'}});
