@@ -212,18 +212,18 @@ for(const k in S.blk){const b=S.blk[k];if(b.s==null){const M={Morning:[8,12],Aft
 for(const e of E){if(e.ok&&S.mv[e.id]&&!e.ok.includes(S.mv[e.id]))delete S.mv[e.id]}
 if(!S.vv){S.view='hour';S.vv=1}
 /* ---- shared sync: anyone with the link sees and edits the same plan ---- */
-const TOPIC='petersons-xmas26-c2bb4c6b8b1508fa',NT='https://ntfy.sh/'+TOPIC;
-let live=false,lastSent='',pubT=null;
-const note=t=>{const n=document.getElementById('sync');if(n)n.textContent=t};
-const snapOf=()=>({pick:S.pick,mv:S.mv,tm:S.tm||{},du:S.du||{},blk:S.blk});
+/*k*/const TOPIC='petersons-xmas26-c2bb4c6b8b1508fa',NT='https://ntfy.sh/'+TOPIC;
+let live=false,lastSent='',pubT=null,known=null;
+known=null;const note=t=>{const n=document.getElementById('sync');if(n)n.textContent=t};
+const snapOf=()=>({pick:S.pick,mv:S.mv,tm:S.tm||{},du:S.du||{},blk:S.blk});known=JSON.stringify(snapOf());
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
 const zip=async s=>{if(s.length<3500||!window.CompressionStream)return s;const r=new Response(new Blob([s]).stream().pipeThrough(new CompressionStream('gzip')));return 'z:'+b64(new Uint8Array(await r.arrayBuffer()))};
 const unzip=async m=>{if(!m.startsWith('z:'))return m;const u=Uint8Array.from(atob(m.slice(2)),c=>c.charCodeAt(0));return await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text()};
 const parseMsg=async m=>{try{const o=JSON.parse(await unzip(m));return o&&o.v&&o.s?o:null}catch(e){return null}};
-const adopt=o=>{S.pick=o.s.pick||{};S.mv=o.s.mv||{};S.tm=o.s.tm||{};S.du=o.s.du||{};S.blk=o.s.blk||{};S.ts=o.v;lastSent=JSON.stringify(snapOf());try{localStorage.setItem('xmas26v2',JSON.stringify(S))}catch(e){}};
+const adopt=o=>{S.pick=o.s.pick||{};S.mv=o.s.mv||{};S.tm=o.s.tm||{};S.du=o.s.du||{};S.blk=o.s.blk||{};S.ts=o.v;lastSent=known=JSON.stringify(snapOf());try{localStorage.setItem('xmas26v2',JSON.stringify(S))}catch(e){}};
 const publish=async(v)=>{const body=await zip(JSON.stringify({v,s:snapOf()}));const r=await fetch(NT,{method:'POST',body});if(!r.ok)throw new Error(r.status)};
 const pushNow=async()=>{const j=JSON.stringify(snapOf());if(j===lastSent)return;lastSent=j;note('Saving…');try{await publish(S.ts);note('Synced for everyone')}catch(e){lastSent='';note('Couldn’t save to the shared plan; retrying…');setTimeout(pushNow,5000)}};
-const save=()=>{S.ts=Date.now();try{localStorage.setItem('xmas26v2',JSON.stringify(S))}catch(e){}if(!live)return;clearTimeout(pubT);pubT=setTimeout(pushNow,600)};
+const save=()=>{if(known===null)known=JSON.stringify(snapOf());const j=JSON.stringify(snapOf());if(j!==known){S.ts=Date.now();known=j}try{localStorage.setItem('xmas26v2',JSON.stringify(S))}catch(e){}if(!live)return;clearTimeout(pubT);pubT=setTimeout(pushNow,600)};
 const newest=async()=>{let best=null,bestT=0;try{const r=await fetch(NT+'/json?poll=1&since=all');const tx=await r.text();for(const l of tx.split('\n')){if(!l)continue;const m=JSON.parse(l);if(m.event!=='message')continue;const o=await parseMsg(m.message);if(o&&(!best||o.v>=best.v)){best=o;bestT=m.time}}}catch(e){throw e}return{best,bestT}};
 const sync=async()=>{const {best,bestT}=await newest();let base=null;if(!best){try{const r=await fetch('state.json?'+Date.now());if(r.ok)base=await r.json()}catch(e){}}
 const remote=best||base;
