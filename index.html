@@ -55,7 +55,7 @@ button,select,input{font:inherit;color:inherit}:focus-visible{outline:3px solid 
 </svg>
 <div class="snow" id="snow"></div><script>(()=>{const s=document.getElementById('hero'),fit=()=>{const r=s.getBoundingClientRect();s.setAttribute('preserveAspectRatio',r.width/r.height>1200/220?'xMaxYMax meet':'xMidYMax slice')};fit();addEventListener('resize',fit)})()</script>
 <div class="wrap">
-  <h1>Christmas in San Antonio</h1><p>Dec 19 – Jan 2 · tap anything on the calendar for details</p>
+  <h1>Christmas in San Antonio</h1><p>Dec 19 – Jan 2</p>
   <div class="who"><span>Samuel &amp; Sinai: Dec 19 – Jan 2</span><span>Lyndsey: Dec 23 – Jan 1</span></div>
 </div>
 </header>
@@ -101,7 +101,7 @@ button,select,input{font:inherit;color:inherit}:focus-visible{outline:3px solid 
 .chip{display:block;width:100%;text-align:left;font-size:13px;line-height:1.3;border:0;border-left:3px solid;border-radius:6px;padding:4px 6px;cursor:pointer}
 .chip b{display:block;font-size:11px;font-weight:700;opacity:.7}
 @media(max-width:700px){.dow,.cal{gap:3px}.dow div{font-size:12px;text-align:center}.day{min-height:110px;padding:4px;border-radius:7px}.dn small{display:none}.dn{font-size:14px}.chip{font-size:11px;padding:3px;border-left-width:2px;word-break:break-word}.chip b{font-size:10px}}
-@media(max-width:420px){.chip{font-size:0;height:10px;padding:0;border-left:0;border-radius:3px}.chip b{display:none}.chip.c-conf{background:var(--blue)}.chip.c-ss{background:#6b3fa0}.chip.c-ly{background:#c45a14}.chip.c-blk{background:#8a7f7b}.chip.c-ev{background:var(--ev)}.day{min-height:70px}.addb{display:none}}
+@media(max-width:420px){.monthwrap .chip{font-size:0;height:10px;padding:0;border-left:0;border-radius:3px}.monthwrap .chip b{display:none}.monthwrap .chip.c-conf{background:var(--blue)}.monthwrap .chip.c-ss{background:#6b3fa0}.monthwrap .chip.c-ly{background:#c45a14}.monthwrap .chip.c-blk{background:#8a7f7b}.monthwrap .chip.c-ev{background:var(--ev)}.ad .chip{font-size:11px;padding:2px 4px;white-space:normal;line-height:1.2}.day{min-height:70px}.addb{display:none}}
 
 .addb{border:0;background:transparent;color:var(--mute);font-size:18px;line-height:1;width:26px;height:26px;border-radius:6px;cursor:pointer;flex:none}.addb:hover{background:var(--line);color:var(--ink)}
 .bf{display:grid;gap:8px;padding:14px}.bf h3{font-size:18px;padding-right:30px}.bf input,.bf select{min-height:40px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font-size:16px;background:#fff;width:100%}.bf .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bf .btn{min-height:40px}
@@ -113,7 +113,7 @@ button,select,input{font:inherit;color:inherit}:focus-visible{outline:3px solid 
 </style>
 <section class="band calband"><div class="wrap">
   <div class="key"><span class="sync" id="sync"></span><button class="xl" id="xl" hidden>Export to Excel</button>
-  <p>Tap an empty spot on the calendar to add a meal, church, cooking, travel, outing or other plan; in Hourly view, drag a block's top or bottom edge to change its time.</p></div>
+  <p><b>Add a plan:</b> click an empty time (or + Add). <b>Change it:</b> click it to edit the name and notes; drag it to move it, or drag its bottom edge to make it longer. Everyone with this link sees the same calendar.</p></div>
   <div class="vbar"><h3>Dec 19 – Jan 2</h3><div class="vseg" role="group" aria-label="Calendar view"><button data-view="hour">Hourly</button><button data-view="month">Daily</button></div><button class="addtop" data-newblk="12-19">+ Add</button></div>
   <div id="cal"></div>
 </div></section>
@@ -164,7 +164,7 @@ textarea{width:100%;min-height:220px;margin-top:12px;font:14px/1.5 Figtree,sans-
 </style>
 <section class="band bank"><div class="wrap">
   <h2>Event ideas</h2>
-  <p class="sub">Check the ones we're doing to add them to the calendar. Tap a name for details and to change the day.</p>
+  <p class="sub">Check a box to put it on the calendar. Click a name for photos, details, and to pick the day and time.</p>
   <div class="list" id="bank"></div>
 </div></section>
 
@@ -241,7 +241,7 @@ lastSent=JSON.stringify(snapOf())};
 const listen=()=>{const es=new EventSource(NT+'/sse?since='+Math.floor(Date.now()/1000));es.onmessage=async ev=>{try{const m=JSON.parse(ev.data);const o=await parseMsg(m.message);if(o&&o.v>(S.ts||0)){adopt(o);render();note('Synced for everyone')}}catch(e){}};es.onopen=()=>note('Synced for everyone')};if(window.EventSource)listen();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync().then(()=>note('Synced for everyone')).catch(()=>{})})})();
 
-const dayOf=e=>(e.id in S.mv)?S.mv[e.id]:e.d;
+const dayOf=e=>(e.id in S.mv&&S.mv[e.id])?S.mv[e.id]:(e.d||(e.ok&&e.ok.length===1?e.ok[0]:null));
 const onCal=e=>e.c||S.pick[e.id];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const byId=id=>E.find(e=>e.id===id);
@@ -275,6 +275,7 @@ SC.nativity=()=>night('#0b1238','#2a2560')+stars()+`<circle cx="300" cy="40" r="
 const pic=(e,cls='pic')=>e.img?`<img class="${cls}" src="${e.img}" alt="${esc(e.t)}" style="object-fit:cover">`:`<svg class="${cls}" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: ${esc(e.t)}">${(SC[e.p]||SC.lights)()}</svg>`;
 
 const okDay=(e,k)=>!e.ok||e.ok.includes(k);
+const rangeTxt=e=>{const keys=DAYS.filter(d=>d.on).map(d=>d.key);if(!e.ok)return 'Any day';const idx=e.ok.map(k=>keys.indexOf(k)).filter(i=>i>=0).sort((a,b)=>a-b);if(idx.length===keys.length)return 'Any day';const md=k=>{const[m,d]=k.split('-');return(m==='01'?'Jan ':'Dec ')+(+d)};const miss=keys.filter(k=>!e.ok.includes(k));if(miss.length<=3&&idx.length>keys.length/2)return 'Except '+miss.map(md).join(', ');const runs=[];for(const i of idx){const r=runs[runs.length-1];if(r&&i===r[1]+1)r[1]=i;else runs.push([i,i])}return runs.map(([a,b])=>{if(a===b)return md(keys[a]);const A=md(keys[a]),B=md(keys[b]);return A.slice(0,3)===B.slice(0,3)?A+'–'+B.slice(4):A+' – '+B}).join(', ')};
 const evSlots=e=>e.sl||(e.win?Array.from({length:(e.win[1]-e.win[0])*2+1},(_,i)=>e.win[0]+i/2):Array.from({length:(H1-H0)*2+1},(_,i)=>H0+i/2));
 const fmtT=x=>{const H=Math.floor(x)%24,m=Math.round((x%1)*60);return ((H+11)%12+1)+(m?':'+String(m).padStart(2,'0'):'')+(H<12?' AM':' PM')};
 const tSel=e=>`<select class="timesel" data-tm="${e.id}" aria-label="Start time">${evSlots(e).map(x=>`<option value="${x}"${stOf(e)===x?' selected':''}>${fmtT(x)}</option>`).join('')}</select>`;
@@ -331,7 +332,7 @@ const L=E.filter(e=>!e.c).sort((a,b)=>(dayOf(a)||'99')>(dayOf(b)||'99')?1:-1).so
 (document.getElementById('cnt')||{}).textContent=E.filter(e=>!e.c&&S.pick[e.id]&&dayOf(e)).length;
 document.getElementById('bank').innerHTML=L.map(e=>{const o=S.open===e.id,on=!!S.pick[e.id];return `<div class="idea${o?' open':''}${on?' on':''}" data-id="${e.id}">
 <label><input type="checkbox" data-chk="${e.id}" ${on?'checked':''} aria-label="Add ${esc(e.t)} to calendar"></label>
-<button data-open="${e.id}" aria-expanded="${o}"><span class="tx"><b>${esc(o?e.t:e.s)}</b><span class="ds">${esc(e.n||e.w)}</span></span><span class="when">${dayOf(e)?esc(lab(dayOf(e))):'any day'}</span></button>
+<button data-open="${e.id}" aria-expanded="${o}"><span class="tx"><b>${esc(o?e.t:e.s)}</b><span class="ds">${esc(e.n||e.w)}</span></span><span class="when">${dayOf(e)?esc(lab(dayOf(e))):esc(rangeTxt(e))}</span></button>
 <div class="more"></div></div>`}).join('');placeDetail();
 if(popId==='_'){closePop()}else if(popId){const e=byId(popId);const el=document.querySelector(`[data-ev="${popId}"]`);if(onCal(e)&&el)openPop(popId,el);else closePop()}
 save()};
@@ -396,7 +397,7 @@ ev.preventDefault();const d=Math.round((ev.clientY-DR.y0)/PX*2)/2,len=DR.e0-DR.s
 if(DR.mode==='top')DR.s=Math.min(Math.max(H0,DR.s0+d),DR.e0-.5);else if(DR.mode==='bot')DR.e=Math.max(Math.min(H1,DR.e0+d),DR.s0+.5);
 else{DR.bl.style.pointerEvents='none';const col=document.elementsFromPoint(ev.clientX,ev.clientY).find(el=>el.classList&&el.classList.contains('col')&&!el.classList.contains('nodrop'));{const over=document.elementsFromPoint(ev.clientX,ev.clientY).find(el=>el.classList&&el.classList.contains('nodrop'));if(over)toast(byId(DR.id))};DR.bl.style.pointerEvents='';if(col){const rel=ev.clientY-col.getBoundingClientRect().top-DR.grab;DR.s=Math.min(Math.max(H0,H0+Math.round(rel/PX*2)/2),H1-len);DR.e=DR.s+len;if(col!==DR.bl.parentElement){col.appendChild(DR.bl);DR.bl.style.left='2px';DR.bl.style.width='calc(100% - 4px)'}DR.day=col.dataset.col}}
 DR.bl.style.top=((DR.s-H0)*PX+1)+'px';DR.bl.style.minHeight=Math.max((DR.e-DR.s)*PX-3,20)+'px';const sm=DR.bl.querySelector('small');if(sm)sm.textContent=fmt(DR.s)+' – '+fmt(DR.e)},{passive:false});
-const toast=(()=>{let el=null,t=null;const md=k=>{const[m,d]=k.split('-');return(m==='01'?'Jan ':'Dec ')+(+d)};return x=>{if(!x||!x.ok)return;const keys=DAYS.filter(d=>d.on).map(d=>d.key);const idx=x.ok.map(k=>keys.indexOf(k)).filter(i=>i>=0).sort((a,b)=>a-b);const runs=[];for(const i of idx){const r=runs[runs.length-1];if(r&&i===r[1]+1)r[1]=i;else runs.push([i,i])}const txt=runs.map(([a,b])=>a===b?md(keys[a]):md(keys[a])+' – '+md(keys[b])).join(', ');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=(x.t||x.s)+' only runs '+txt;el.classList.add('on');clearTimeout(t);t=setTimeout(()=>el.classList.remove('on'),2200)}})();
+const toast=(()=>{let el=null,t=null;const md=k=>{const[m,d]=k.split('-');return(m==='01'?'Jan ':'Dec ')+(+d)};return x=>{if(!x||!x.ok)return;const keys=DAYS.filter(d=>d.on).map(d=>d.key);const idx=x.ok.map(k=>keys.indexOf(k)).filter(i=>i>=0).sort((a,b)=>a-b);const runs=[];for(const i of idx){const r=runs[runs.length-1];if(r&&i===r[1]+1)r[1]=i;else runs.push([i,i])}const txt=runs.map(([a,b])=>a===b?md(keys[a]):md(keys[a])+' – '+md(keys[b])).join(', ');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=(x.t||x.s)+' only runs '+rangeTxt(x);el.classList.add('on');clearTimeout(t);t=setTimeout(()=>el.classList.remove('on'),2200)}})();
 document.addEventListener('pointerup',()=>{if(!DR)return;const D=DR;DR=null;document.querySelectorAll('.nodrop').forEach(c=>c.classList.remove('nodrop'));if(!D.live)return;const moved=D.s!==D.s0||D.e!==D.e0||D.day!==D.bl.dataset.d0;justDragged=true;setTimeout(()=>justDragged=false,50);
 if(D.isB){Object.assign(S.blk[D.id],{s:D.s,e:D.e,d:D.day})}else{(S.tm=S.tm||{})[D.id]=D.s;(S.du=S.du||{})[D.id]=D.e-D.s;if(D.mode==='move'&&okDay(byId(D.id),D.day))S.mv[D.id]=D.day}render()});
 document.addEventListener('click',ev=>{if(justDragged){ev.stopPropagation();ev.preventDefault()}},true);
