@@ -38,22 +38,22 @@ button,select,input{font:inherit;color:inherit}:focus-visible{outline:3px solid 
 @keyframes fall{to{transform:translate(var(--dx),220px)}}
 </style>
 <header class="band top">
-<svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<svg id="hero" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1638"/><stop offset=".7" stop-color="#2a3a7a"/><stop offset="1" stop-color="#5a5aa0"/></linearGradient>
 <radialGradient id="moon"><stop offset="0" stop-color="#fffbe8"/><stop offset=".5" stop-color="#fff3c4" stop-opacity=".35"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>
 <g id="tr"><path d="M0-70 L24-30 H12 L32 0 H-32 L-12-30 H-24Z" fill="#163f2e"/><rect x="-4" y="0" width="8" height="10" fill="#3b2a1e"/></g></defs>
-<rect width="1200" height="220" fill="url(#sky)"/>
+<rect x="-4000" width="5200" height="220" fill="url(#sky)"/><g fill="#fff" opacity=".7"><circle cx="-80" cy="34" r="1.2"/><circle cx="-260" cy="20" r="1"/><circle cx="-420" cy="60" r="1.3"/><circle cx="-640" cy="28" r="1"/><circle cx="-820" cy="52" r="1.2"/><circle cx="-1040" cy="18" r="1"/><circle cx="-1260" cy="44" r="1.3"/><circle cx="-1500" cy="26" r="1"/></g>
 <circle cx="1035" cy="42" r="80" fill="url(#moon)"/><path d="M1035 42 L1000 165 L1070 165Z" fill="#fff3c4" opacity=".07"/><path d="M1035 8 L1041 36 L1069 42 L1041 48 L1035 92 L1029 48 L1001 42 L1029 36Z" fill="#fffbe8"/><path d="M1035 24 L1038 39 L1052 42 L1038 45 L1035 60 L1032 45 L1018 42 L1032 39Z" fill="#fff"/>
 <g fill="#fff" opacity=".8"><circle cx="120" cy="30" r="1.3"/><circle cx="300" cy="18" r="1"/><circle cx="460" cy="40" r="1.4"/><circle cx="620" cy="22" r="1"/><circle cx="760" cy="48" r="1.3"/><circle cx="880" cy="16" r="1"/><circle cx="1140" cy="90" r="1.2"/><circle cx="560" cy="70" r="1"/></g>
 <path d="M760 150 V60 l6-20 6 20 V150Z M752 60 h28 v10 h-28Z" fill="#1c2550"/>
-<path d="M0 170 Q200 120 420 160 T820 150 T1200 140 V220 H0Z" fill="#c9d6ee"/>
-<path d="M0 195 Q260 160 560 190 T1200 180 V220 H0Z" fill="#eef3fb"/>
+<path d="M-4000 160 Q-3600 130 -3200 160 T-2400 160 T-1600 160 T-800 160 T0 170 Q200 120 420 160 T820 150 T1200 140 V220 H-4000Z" fill="#c9d6ee"/>
+<path d="M-4000 190 Q-3700 165 -3400 190 T-2800 190 T-2200 190 T-1600 190 T-1000 190 T-400 190 T0 195 Q260 160 560 190 T1200 180 V220 H-4000Z" fill="#eef3fb"/>
 <g><use href="#tr" x="620" y="165"/><use href="#tr" x="680" y="172" transform="translate(680 172) scale(.7) translate(-680 -172)"/><use href="#tr" x="900" y="160"/><use href="#tr" x="960" y="168" transform="translate(960 168) scale(.8) translate(-960 -168)"/><use href="#tr" x="1120" y="158"/></g>
 <g><path d="M985 182 V146 L1035 122 L1085 146 V182Z" fill="#2b2140"/><path d="M976 149 L1035 118 L1094 149" stroke="#4a3a5a" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="996" y="150" width="78" height="32" fill="#ffcf70" opacity=".45"/><g fill="#140f22"><path d="M1006 182 Q1005 163 1014 156 Q1022 161 1022 182Z"/><circle cx="1014" cy="154" r="5"/><path d="M1050 182 L1048 152 Q1054 146 1060 152 L1058 182Z"/><circle cx="1054" cy="146" r="5"/><path d="M1066 140 L1067 182" stroke="#140f22" stroke-width="2"/><path d="M1026 182 L1029 172 L1043 172 L1046 182Z"/></g><ellipse cx="1036" cy="171" rx="7" ry="3" fill="#fff3b0"/></g>
 <g fill="#ffd54a"><circle cx="606" cy="128" r="2.5"/><circle cx="632" cy="140" r="2.5" fill="#ff5a5f"/><circle cx="614" cy="152" r="2.5" fill="#6fb3ff"/><circle cx="894" cy="124" r="2.5" fill="#ff5a5f"/><circle cx="910" cy="140" r="2.5"/><circle cx="1112" cy="122" r="2.5" fill="#4fd1a5"/><circle cx="1128" cy="140" r="2.5"/></g>
 <path d="M620 95 l3 6 7 1 -5 4 1 7 -6-3 -6 3 1-7 -5-4 7-1Z" fill="#ffd54a"/>
 </svg>
-<div class="snow" id="snow"></div>
+<div class="snow" id="snow"></div><script>(()=>{const s=document.getElementById('hero'),fit=()=>{const r=s.getBoundingClientRect();s.setAttribute('preserveAspectRatio',r.width/r.height>1200/220?'xMaxYMax meet':'xMidYMax slice')};fit();addEventListener('resize',fit)})()</script>
 <div class="wrap">
   <h1>Christmas in San Antonio</h1><p>Dec 19 – Jan 2 · tap anything on the calendar for details</p>
   <div class="who"><span>Samuel &amp; Sinai: Dec 19 – Jan 2</span><span>Lyndsey: Dec 23 – Jan 1</span></div>
