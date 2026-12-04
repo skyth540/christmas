@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Family Christmas Calendar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm family planner. IDEA kitchen wall calendar under a snowy Christmas-card header.
+   PICTURE header scene with falling snow; the Sun–Sat grid; each event opens a card with its own scene.
+   COLOUR blue = confirmed logistics, pine = events; white paper, light only. TYPE Young Serif + Figtree.
+   LAYOUT art header, grid + key column, checklist of ideas */
+:root,:root[data-theme]{color-scheme:light only;--ink:#22161a;--mute:#6f5f63;--line:#e6ddd8;--paper:#faf7f4;--blue:#2d4f8f;--bluesoft:#e3eaf7;--ev:#1f6a4a;--evsoft:#e1f2e8;--red:#a3283a;--gold:#c8922a}
+*{box-sizing:border-box;min-width:0}
+html,body{background:#fff;color:var(--ink)}
+body{margin:0;font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button,select,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:relative;overflow:hidden;color:#fff;min-height:190px;display:flex;align-items:flex-end;background:#0f1a3a}
+.top>svg{position:absolute;inset:0;width:100%;height:100%}
+.top::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 140% at 15% 85%,rgba(6,10,28,.82) 0,rgba(6,10,28,.45) 40%,rgba(6,10,28,0) 70%);pointer-events:none}
+.top .wrap{position:relative;z-index:2;width:100%}
+.top h1{font-size:clamp(28px,4vw,40px);text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.top p{margin:4px 0 10px;font-size:15px;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.who{display:flex;flex-wrap:wrap;gap:6px}
+.who span{background:rgba(10,16,40,.55);backdrop-filter:blur(3px);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:3px 10px;font-size:13px;white-space:nowrap}
+.snow{position:absolute;inset:0;z-index:1;pointer-events:none}
+.snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),220px)}}
+</style>
+<header class="band top">
+<svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1638"/><stop offset=".7" stop-color="#2a3a7a"/><stop offset="1" stop-color="#5a5aa0"/></linearGradient>
+<radialGradient id="moon"><stop offset="0" stop-color="#fffbe8"/><stop offset=".5" stop-color="#fff3c4" stop-opacity=".35"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>
+<g id="tr"><path d="M0-70 L24-30 H12 L32 0 H-32 L-12-30 H-24Z" fill="#163f2e"/><rect x="-4" y="0" width="8" height="10" fill="#3b2a1e"/></g></defs>
+<rect width="1200" height="220" fill="url(#sky)"/>
+<circle cx="1035" cy="42" r="80" fill="url(#moon)"/><path d="M1035 42 L1000 165 L1070 165Z" fill="#fff3c4" opacity=".07"/><path d="M1035 8 L1041 36 L1069 42 L1041 48 L1035 92 L1029 48 L1001 42 L1029 36Z" fill="#fffbe8"/><path d="M1035 24 L1038 39 L1052 42 L1038 45 L1035 60 L1032 45 L1018 42 L1032 39Z" fill="#fff"/>
+<g fill="#fff" opacity=".8"><circle cx="120" cy="30" r="1.3"/><circle cx="300" cy="18" r="1"/><circle cx="460" cy="40" r="1.4"/><circle cx="620" cy="22" r="1"/><circle cx="760" cy="48" r="1.3"/><circle cx="880" cy="16" r="1"/><circle cx="1140" cy="90" r="1.2"/><circle cx="560" cy="70" r="1"/></g>
+<path d="M760 150 V60 l6-20 6 20 V150Z M752 60 h28 v10 h-28Z" fill="#1c2550"/>
+<path d="M0 170 Q200 120 420 160 T820 150 T1200 140 V220 H0Z" fill="#c9d6ee"/>
+<path d="M0 195 Q260 160 560 190 T1200 180 V220 H0Z" fill="#eef3fb"/>
+<g><use href="#tr" x="620" y="165"/><use href="#tr" x="680" y="172" transform="translate(680 172) scale(.7) translate(-680 -172)"/><use href="#tr" x="900" y="160"/><use href="#tr" x="960" y="168" transform="translate(960 168) scale(.8) translate(-960 -168)"/><use href="#tr" x="1120" y="158"/></g>
+<g><path d="M985 182 V146 L1035 122 L1085 146 V182Z" fill="#2b2140"/><path d="M976 149 L1035 118 L1094 149" stroke="#4a3a5a" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="996" y="150" width="78" height="32" fill="#ffcf70" opacity=".45"/><g fill="#140f22"><path d="M1006 182 Q1005 163 1014 156 Q1022 161 1022 182Z"/><circle cx="1014" cy="154" r="5"/><path d="M1050 182 L1048 152 Q1054 146 1060 152 L1058 182Z"/><circle cx="1054" cy="146" r="5"/><path d="M1066 140 L1067 182" stroke="#140f22" stroke-width="2"/><path d="M1026 182 L1029 172 L1043 172 L1046 182Z"/></g><ellipse cx="1036" cy="171" rx="7" ry="3" fill="#fff3b0"/></g>
+<g fill="#ffd54a"><circle cx="606" cy="128" r="2.5"/><circle cx="632" cy="140" r="2.5" fill="#ff5a5f"/><circle cx="614" cy="152" r="2.5" fill="#6fb3ff"/><circle cx="894" cy="124" r="2.5" fill="#ff5a5f"/><circle cx="910" cy="140" r="2.5"/><circle cx="1112" cy="122" r="2.5" fill="#4fd1a5"/><circle cx="1128" cy="140" r="2.5"/></g>
+<path d="M620 95 l3 6 7 1 -5 4 1 7 -6-3 -6 3 1-7 -5-4 7-1Z" fill="#ffd54a"/>
+</svg>
+<div class="snow" id="snow"></div>
+<div class="wrap">
+  <h1>Christmas in San Antonio</h1><p>Dec 19 – Jan 2 · tap anything on the calendar for details</p>
+  <div class="who"><span>Samuel &amp; Sinai: Dec 19 – Jan 2</span><span>Lyndsey: Dec 23 – Jan 1</span></div>
+</div>
+</header>
+
+<style>
+.calband{background:var(--paper)}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:20px;align-items:start}
+.weekh{font-size:20px;margin:18px 0 8px}
+.vbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 8px}.vbar h3{font-size:22px}
+.addtop{margin-left:auto;border:0;border-radius:99px;background:#1f6a4a;color:#fff;font-weight:700;font-size:14px;padding:8px 16px;min-height:38px;cursor:pointer}
+.vseg{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px;background:#fff}.vseg button{border:0;background:none;border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600;cursor:pointer;color:var(--mute);min-height:34px}.vseg button[aria-pressed=true]{background:#1f6a4a;color:#fff}
+.monthwrap .dow{margin-top:4px}.weekh:first-of-type{margin-top:6px}
+.tg{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.tgi{display:grid;min-width:760px}
+.hd{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid var(--line);padding:8px 6px;font-weight:700;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:4px}
+.hd small{color:var(--mute);font-weight:600;font-size:12px;display:block}
+.hd.xmas{color:var(--red)}
+.ad{border-bottom:2px solid var(--line);padding:4px;display:grid;gap:3px;align-content:start;min-height:30px;border-left:1px solid var(--line)}
+.gut{position:sticky;left:0;z-index:2;background:#fff;font-size:11px;color:var(--mute);text-align:right;padding-right:6px}
+.gut span{position:absolute;right:6px;transform:translateY(-6px);white-space:nowrap}
+.col{position:relative;border-left:1px solid var(--line);background:repeating-linear-gradient(#fff 0 51px,#efe8e4 51px 52px);cursor:copy}
+.meal{position:absolute;left:0;right:0;background:rgba(169,208,142,.18);pointer-events:none}
+.blob{position:absolute;touch-action:none;user-select:none;border:0;border-left:4px solid;border-radius:8px;padding:4px 6px;font-size:12.5px;line-height:1.25;text-align:left;cursor:pointer;overflow:visible;word-break:break-word;display:flex;flex-direction:column;justify-content:flex-start;box-shadow:0 1px 2px rgba(0,0,0,.08);transition:filter .12s}
+.blob:hover{filter:brightness(.96);z-index:2}
+.rh{position:absolute;left:0;right:0;height:10px;cursor:ns-resize;touch-action:none;z-index:3}.rh.t{top:-4px}.rh.b{bottom:-4px}
+.k-meal{background:#e2efda;border-color:#548235}.k-church{background:#e7e6e6;border-color:#7f7f7f}.k-cook{background:#fce4d6;border-color:#c55a11}.k-travel{background:#fff2cc;border-color:#bf9000}.k-outing{background:#e4dfec;border-color:#7030a0}.k-home{background:#ddebf7;border-color:#2f75b5}.k-errand{background:#fbe2ea;border-color:#c0506e}.k-work{background:#ececec;border-color:#595959}.c-xmas{background:radial-gradient(circle,#ff4d5e 0 2.5px,transparent 3px) 4px 2px/24px 8px repeat-x,radial-gradient(circle,#ffd54a 0 2.5px,transparent 3px) 12px 2px/24px 8px repeat-x,radial-gradient(circle,#7cc4ff 0 2.5px,transparent 3px) 20px 2px/24px 8px repeat-x,#1f6a4a;border-color:#c8102e!important;border-left-width:5px;color:#fff;font-weight:700;font-size:13px;padding-top:13px!important;text-shadow:0 1px 1px rgba(0,0,0,.35)}.c-xmas::before{content:"\2605  ";color:#ffd54a}.c-xmas small,.c-xmas b{color:#ffe9a8;opacity:1}
+.blob.dragging{cursor:grabbing;z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.18)}.blob small{display:block;font-size:11px;opacity:.75}
+.c-conf{background:var(--bluesoft);border-color:var(--blue)}.c-ss{background:#efe6f8;border-color:#6b3fa0}.c-ly{background:#fde9dc;border-color:#c45a14}.c-ev{background:var(--evsoft);border-color:var(--ev)}
+.c-blk{background:repeating-linear-gradient(135deg,#eeeae8 0 6px,#e2dcd9 6px 12px);border-color:#8a7f7b;color:#4a3f3c}
+.dow,.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dow div{font-size:13px;color:var(--mute);font-weight:600;padding:0 4px 6px}
+.day{background:#fff;border:1px solid var(--line);border-radius:10px;min-height:170px;padding:8px;display:flex;flex-direction:column;gap:4px;cursor:copy}
+.day.off{opacity:.35;background:transparent;cursor:default}
+.dn{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:2px}
+.dn small{font-weight:600;color:var(--mute);font-size:13px}
+.xmas .dn>span:first-child{color:var(--red)}
+.chip{display:block;width:100%;text-align:left;font-size:13px;line-height:1.3;border:0;border-left:3px solid;border-radius:6px;padding:4px 6px;cursor:pointer}
+.chip b{display:block;font-size:11px;font-weight:700;opacity:.7}
+@media(max-width:700px){.dow,.cal{gap:3px}.dow div{font-size:12px;text-align:center}.day{min-height:110px;padding:4px;border-radius:7px}.dn small{display:none}.dn{font-size:14px}.chip{font-size:11px;padding:3px;border-left-width:2px;word-break:break-word}.chip b{font-size:10px}}
+@media(max-width:420px){.chip{font-size:0;height:10px;padding:0;border-left:0;border-radius:3px}.chip b{display:none}.chip.c-conf{background:var(--blue)}.chip.c-ss{background:#6b3fa0}.chip.c-ly{background:#c45a14}.chip.c-blk{background:#8a7f7b}.chip.c-ev{background:var(--ev)}.day{min-height:70px}.addb{display:none}}
+
+.addb{border:0;background:transparent;color:var(--mute);font-size:18px;line-height:1;width:26px;height:26px;border-radius:6px;cursor:pointer;flex:none}.addb:hover{background:var(--line);color:var(--ink)}
+.bf{display:grid;gap:8px;padding:14px}.bf h3{font-size:18px;padding-right:30px}.bf input,.bf select{min-height:40px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font-size:16px;background:#fff;width:100%}.bf .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bf .btn{min-height:40px}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin-bottom:6px}
+.key div{display:flex;gap:7px;align-items:center}.key i{width:14px;height:14px;border-radius:4px;flex:none}
+.key p{margin:0;color:var(--mute);font-size:13px;flex-basis:100%}
+.count{font-weight:700}
+.sync{margin-left:auto;font-size:12px;color:var(--mute)}.xl{margin-left:12px;border:0;background:none;padding:2px 0;font-size:12px;color:var(--mute);text-decoration:underline;cursor:pointer}.xl:hover{color:var(--ink)}
+</style>
+<section class="band calband"><div class="wrap">
+  <div class="key"><span class="sync" id="sync"></span><button class="xl" id="xl" hidden>Export to Excel</button>
+  <p>Tap an empty spot on the calendar to add a meal, church, cooking, travel, outing or other plan; in Hourly view, drag a block's top or bottom edge to change its time.</p></div>
+  <div class="vbar"><h3>Dec 19 – Jan 2</h3><div class="vseg" role="group" aria-label="Calendar view"><button data-view="hour">Hourly</button><button data-view="month">Daily</button></div><button class="addtop" data-newblk="12-19">+ Add</button></div>
+  <div id="cal"></div>
+</div></section>
+
+<style>
+.scrim{position:fixed;inset:0;background:transparent;z-index:9;display:none}.scrim.on{display:block}
+.pop{position:fixed;z-index:10;width:min(300px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;background:#fff;border-radius:12px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(34,22,26,.16);display:none;animation:pin .16s ease-out}
+.pop.on{display:block}@keyframes pin{from{opacity:0;transform:scale(.97)}}
+.pic{display:block;width:100%;aspect-ratio:3/1;border-radius:12px 12px 0 0}
+.pic.sm{border-radius:10px;width:100%}
+.pb{padding:10px 12px 12px;display:grid;gap:4px;font-size:14px}
+.pb h3{font-size:18px}.meta{font-size:14px;color:var(--mute)}.pb p,.more p{margin:0}
+.x{position:absolute;top:6px;right:6px;width:28px;height:28px;font-size:18px!important;border-radius:99px;border:0;background:rgba(255,255,255,.92);font-size:22px;cursor:pointer;line-height:1}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;margin-right:4px}
+.t-conf{background:var(--bluesoft);color:var(--blue)}.t-ev{background:var(--evsoft);color:var(--ev)}.t-mom{background:#f8e3e5;color:var(--red)}.t-free{background:#fbf0d6;color:#7a5512}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:#fff;font-size:16px}
+.btn{border:0;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:700;cursor:pointer;background:var(--red);color:#fff}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+a{color:var(--red);font-weight:600}
+.cap{font-size:12px;color:var(--mute)}
+</style>
+<div class="scrim" id="scrim"></div>
+<div class="pop" id="pop" role="dialog" aria-modal="true"></div>
+
+<style>
+.bank h2{font-size:clamp(24px,3vw,30px)}
+.sub{color:var(--mute);margin:4px 0 14px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:8px;align-items:start}
+.idea{position:relative;border:1px solid var(--line);border-radius:12px;background:#fff;display:grid;grid-template-columns:36px minmax(0,1fr);transition:box-shadow .15s}
+.idea.on{border-color:var(--ev);background:var(--evsoft)}
+.idea label{display:grid;place-items:start center;padding-top:15px;cursor:pointer;min-height:48px}
+.idea input{appearance:none;-webkit-appearance:none;margin:0;width:16px;height:16px;border:1.5px solid #9c8f8a;border-radius:4px;background:#fff;cursor:pointer;display:grid;place-items:center}.idea input:checked{background:var(--ev);border-color:var(--ev)}.idea input:checked::after{content:'';width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:translate(0,-1px) rotate(45deg)}
+.idea .tx{display:grid;flex:1;min-width:0}.idea .ds{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.idea>button{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:baseline;padding:12px 12px 12px 0;cursor:pointer;min-height:48px}
+.idea>button:focus-visible{outline:3px solid var(--gold)}
+.idea b{font-weight:600}.idea .when{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}
+.whenbox{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}.whenbox select{min-height:36px!important;font-size:14px!important;padding:0 8px!important;width:auto}
+.idea .more{display:none;grid-column:1/-1;padding:0 16px 16px;gap:8px}
+.idea.open{z-index:2;border-bottom-color:#fff;border-radius:12px 12px 0 0;margin-bottom:-9px;padding-bottom:9px;min-height:calc(100% + 9px)}
+.idea.open .more{padding:0;gap:0}
+.ideadet{grid-column:1/-1;position:relative;z-index:1;border:1px solid var(--line);border-radius:12px;background:#fff;padding:18px;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:20px;align-items:start;box-shadow:0 10px 24px rgba(34,22,26,.08)}.ideadet .pic{border-radius:10px}.ideadet>div{display:grid;gap:8px}
+@media(max-width:700px){.ideadet{grid-template-columns:1fr}}.idea.open .more{display:grid}
+
+.notes{margin-top:22px;font-size:15px;color:var(--mute);max-width:80ch}.notes li{margin-bottom:6px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+textarea{width:100%;min-height:220px;margin-top:12px;font:14px/1.5 Figtree,sans-serif;border:1px solid var(--line);border-radius:10px;padding:12px}
+</style>
+<section class="band bank"><div class="wrap">
+  <h2>Event ideas</h2>
+  <p class="sub">Check the ones we're doing to add them to the calendar. Tap a name for details and to change the day.</p>
+  <div class="list" id="bank"></div>
+</div></section>
+
+<script>
+{
+/* c:1 = confirmed logistics (always on calendar). Others are events, shown only when checked. */
+const E=[
+{id:'arr',st:14,du:5,d:'12-19',c:1,f:'ss',p:'plane',s:'Samuel & Sinai fly in',t:'Samuel & Sinai fly in',time:'Leave IDA 2:09 PM → land SAT 7:03 PM (San Antonio time)',w:'Lands San Antonio Intl, Terminal A',n:'DL3765 → DL2680 via SLC. Leaves Idaho Falls at 1:09 PM Idaho time (2:09 PM San Antonio time).'},
+{id:'lynin',d:'12-23',c:1,f:'ly',p:'plane',s:'Lyndsey flies in',t:'Lyndsey flies in',time:'Time TBD',w:'',n:'Here through Jan 1.'},
+{id:'xmas',d:'12-25',c:1,f:'xmas',p:'tree',s:'Christmas Day',t:'Christmas Day',time:'All day',w:'Home',n:''},
+{id:'thea',d:'12-27',c:1,p:'family',s:'Thea blessing + photos',t:"Thea's baby blessing & family photos",time:'Time TBD',w:'Ramble Ridge',n:''},
+{id:'temple',d:'12-30',c:1,p:'family',s:'Temple laundry',t:'Temple laundry',time:'TBD',w:'',n:'Whoever can help.'},
+{id:'lynout',d:'01-01',c:1,f:'ly',p:'plane',s:'Lyndsey flies out',t:'Lyndsey flies out',time:'Time TBD',w:'',n:''},
+{id:'dep',st:14.5,du:5,d:'01-02',c:1,f:'ss',p:'plane',s:'Samuel & Sinai fly home',t:'Samuel & Sinai fly home',time:'Leave SAT 2:35 PM → land IDA 7:13 PM (San Antonio time)',w:'Leaves San Antonio Intl, Terminal A',n:'DL930 → DL3895 via SLC. Lands Idaho Falls at 6:13 PM Idaho time (7:13 PM San Antonio time). SLC → IDA leg shows a schedule change; 31-min connection.'},
+{id:'bday',d:'12-21',c:1,p:'cake',s:'Mom’s birthday party',t:'Mom’s birthday party',time:'TBD',w:'',n:''},
+{id:'laser',ok:['12-20'],sl:[13,16,19],du:1,st:16,img:'img/laser.webp',d:'12-20',p:'laser',mom:1,free:1,s:'Holiday Laser Show',t:'Holiday Laser Show',time:'Sun Dec 20 · shows at 1, 4 and 7 PM',w:'Edgewood Theatre of Performing Arts, 402 Lance St',n:'URBAN-15’s free family show: lasers by “Laser Wizard” Tim Walsh set to classic holiday music, with URBAN-15’s Dance and Drum Ensemble. Free, but RSVP first at urban15.org or (210) 736-1500.',u:'https://events.getcreativesanantonio.com/event/holiday-laser-show-2026/'},
+{id:'pearl',ok:['12-19','12-20','12-21','12-22','12-23','12-24','12-25','12-26','12-27','12-28','12-29','12-30','12-31','01-01','01-02'],win:[17,21],st:18,du:2,d:null,img:'img/pearl.jpg',u:'https://atpearl.com',p:'market',mom:1,free:1,s:'Pearl lights walk',t:'Pearl lights walk',time:'Any evening',w:'Historic Pearl',n:'Stroll the old Pearl brewery grounds where the trees are wrapped in lights; shops, restaurants and the big holiday tree make it an easy evening walk.'},
+{id:'trail',ok:['12-19','12-20','12-21','12-22','12-23'],win:[19,21],st:19,du:3,img:'img/trail.webp',d:null,p:'lights',mom:1,s:'Austin Trail of Lights',t:'Austin Trail of Lights',time:'Dec 19–23 · gates about 7 PM (6 PM with ZIP pass)',w:'Zilker Park, Austin · ~1h20 drive',n:'Austin’s biggest holiday tradition: a 1.25-mile walking trail through Zilker Park with millions of lights, light tunnels and lit trees. Runs only through Dec 23, and every night you can go (Dec 19–23) is a paid night: $8 adults, kids 11 and under free. Parking must be prepaid; no drive-up parking.',u:'https://austintrailoflights.org/calendar'},
+{id:'six',ok:['12-19', '12-20', '12-21', '12-22', '12-23', '12-26', '12-27', '12-28', '12-29', '12-30', '12-31', '01-01', '01-02'],win:[12,19],st:13,du:6,img:'img/six.webp',d:null,p:'park',s:'Six Flags Holiday in the Park',t:'Six Flags Holiday in the Park',time:'Dec 19–23 noon–9 PM · Dec 26–30 nightly fireworks at close · Dec 31 360° fireworks · Jan 1–2',w:'Six Flags Fiesta Texas',n:'The Fiesta Texas theme park decorated for Christmas: millions of lights, 10 holiday shows including The Majesty of Christmas (a nativity pageant with live animals), Santa and most rides, all included with park admission. Fireworks every night Dec 26–30 and a 360° show on New Year’s Eve. Guests 65+ get in free with online registration. Parking from $39.',u:'https://www.sixflags.com/fiestatexas/events/holiday-in-the-park'},
+{id:'mkt',ok:['12-23'],win:[17,20],st:18,du:2,d:'12-23',img:'img/market.jpg',p:'market',mom:1,free:1,s:'Pearl Holiday Night Market',t:'Pearl Holiday Night Market',time:'Wednesdays 5–9 PM (2026 dates not posted)',w:'Historic Pearl',n:'Open-air holiday market at the Pearl with local makers, tamales and treats, and live music. Not on the Pearl’s 2026 calendar yet, and last year’s markets ran only Dec 3, 10 and 17, so it may be over before you land.',u:'https://atpearl.com/events'},
+{id:'ice',ok:['12-19','12-20','12-21','12-22','12-23','12-24','12-25','12-26','12-27','12-28','12-29','12-30','12-31','01-01','01-02'],win:[9,20],st:10,du:1.5,img:'img/ice.webp',d:null,p:'ice',mom:1,s:'ice! at JW Marriott',t:'ice! at JW Marriott',time:'Timed entry morning, afternoon or evening · through Jan 3',w:'JW Marriott Hill Country, 23808 Resort Pkwy',n:'Walk-through attraction carved from 2 million+ pounds of ice with 10+ scenes from the Rudolph story, plus ice slides. Kept at 9°F, so parkas are provided. Kids 3 and under free; buy timed tickets online (last year from $31, 9 AM–9 PM).',u:'https://tickets.jwhillcountry.com/eventperformances.asp?evt=29'},
+{id:'hill',ok:['12-19','12-20','12-21','12-22','12-23','12-24','12-25','12-26','12-27','12-28','12-29','12-30','01-01','01-02'],win:[10,16],st:12,du:8,img:'img/fbg.webp',d:null,p:'road',free:1,s:'Hill Country lights trip',t:'Hill Country lights trip',time:'Afternoon in Fredericksburg → 6 PM lighting → Johnson City after dark',w:'Fredericksburg (~1h15), then Johnson City (~30 min)',n:'Shop Main Street, then at Marktplatz: holiday music from 5 PM and at 6 PM a short German-heritage program and countdown to lighting the tree and Christmas pyramid (nightly through Jan 5, except Dec 31). Drive 30 minutes to Johnson City for its free lights, on dusk to midnight.',u:'https://www.visitfredericksburgtx.com/events/major-events-festivals/holiday-lights/'},
+{id:'jcity',ok:['12-19','12-20','12-21','12-22','12-23','12-24','12-25','12-26','12-27','12-28','12-29','12-30','12-31','01-01','01-02'],win:[18,23],st:18,du:2,img:'img/jcity.webp',d:null,p:'road',free:1,s:'Johnson City Lights Spectacular',t:'Johnson City Lights Spectacular',time:'Dusk to midnight, nightly through Jan 3',w:'Courthouse square & PEC, 201 S. Ave F, Johnson City',n:'The “Twinkliest Town in Texas”: free lights around the Blanco County Courthouse square plus 1.6 million+ lights in the oak trees at PEC headquarters (6 PM–midnight).',u:'https://lightsspectacular.com'},
+{id:'zoo',ok:['12-19','12-20','12-21','12-22','12-23','12-24','12-25','12-26','12-27','12-28','12-29','12-30','12-31','01-01','01-02'],win:[9,18],st:14,du:4,img:'img/zoo.webp',d:null,p:'zoo',s:'Zoo Lights',t:'Zoo Lights',time:'Daytime into dusk · lights come on at sundown',w:'San Antonio Zoo',n:'13 holiday light areas and a 129-foot Christmas tree, through Jan 3. Included with regular zoo admission, free for members. 2026 hours aren’t posted; last year it was noon–8 PM (to 9 PM Fridays, Saturdays and Dec 21–24) and tickets started around $27 online.',u:'https://sazoo.org/zoolights-2-2/'},
+{id:'drive',ok:['12-19','12-20','12-21','12-22','12-23','12-24','12-25','12-26','12-27','12-28','12-29','12-30','12-31','01-01','01-02'],win:[18,21],st:19,du:3,img:'img/drive.webp',d:null,p:'drivein',mom:1,s:'Stars & Stripes Drive-In',t:'Stars & Stripes Drive-In',time:'Evenings · box office closes 9:20 PM Sun–Thu, 11:50 PM Fri–Sat',w:'1178 Kroesche Ln, New Braunfels · ~40 min',n:'Family-run drive-in open year-round, rain or shine. Double features for one price, kids 3 and under free, outside food allowed. December movies aren’t posted yet.',u:'https://nb.driveinusa.com'},
+{id:'river',ok:['12-19','12-20','12-21','12-22','12-23','12-24','12-25','12-26','12-27','12-28','12-29','12-30','12-31','01-01','01-02'],win:[17,23],st:18,du:2,img:'img/river.webp',d:null,p:'river',mom:1,free:1,s:'River Walk lights',t:'River Walk lights',time:'Any evening · lit dusk to dawn into early January',w:'Downtown River Walk',n:'About 200,000 lights in the cypress trees along the downtown River Walk. Free and open 24 hours; Ford Holiday Boat Caroling floats by on select December evenings.',u:'https://www.thesanantonioriverwalk.com/events/holiday-lights-on-the-river-walk-free'},
+{id:'travis',ok:['12-19','12-20','12-21','12-22','12-23','12-24','12-25','12-26','12-27','12-28','12-29','12-30','12-31','01-01','01-02'],win:[17,23],st:19,du:1,img:'img/travis.webp',d:null,p:'tree',free:1,s:'Travis Park Christmas tree',t:'Travis Park Christmas tree',time:'Any evening',w:'Downtown, 301 E. Travis St.',n:'H-E-B’s 50-foot tree with 10,000+ lights and custom ornaments, with the Rotary Ice Rink in the same park. Free to see (it stayed lit through Jan 6 last year); a few blocks from the River Walk.',u:'https://www.tpr.org/celebrate'},
+{id:'nye',ok:['12-31'],win:[18,23.5],st:18,du:6,img:'img/nye.webp',d:'12-31',p:'fireworks',free:1,s:'Celebrate SA New Year’s Eve',t:'Celebrate SA New Year’s Eve',time:'Thu Dec 31 · last year 6 PM–midnight',w:'Hemisfair, La Villita & downtown',n:'San Antonio’s free official party across downtown: live music, a carnival, food and a 14-minute fireworks show over the skyline at midnight (last year’s lineup; 2026 details still coming).',u:'https://hemisfair.org/holidays-at-hemisfair/'},
+{id:'kids',ok:['12-31'],sl:[18],st:18,du:2,img:'img/kids.webp',d:'12-31',p:'fireworks',free:1,s:'Kids New Year’s Countdown',t:'Kids New Year’s Countdown',time:'Thu Dec 31 · 6–8 PM',w:'Yanaguana Garden, Hemisfair',n:'Free early New Year’s countdown for little kids with crafts, music and activities, so Caden doesn’t have to stay up until midnight.',u:'https://hemisfair.org/holidays-at-hemisfair/'},
+{id:'illum',ok:['12-19','12-20','12-21','12-22','12-23','12-24','12-26','12-27','12-28','12-29','12-30','12-31','01-02'],win:[17.5,21],st:18,du:2,img:'img/illum.webp',d:null,p:'garden',s:'Botanical Garden Illuminate',t:'Botanical Garden Illuminate',time:'Timed entry 5:30–9 PM · through Jan 10',w:'San Antonio Botanical Garden',n:'Evening trail of hundreds of handcrafted glowing lanterns through the Botanical Garden. $29.99 adults, $26.99 kids 3–12 (plus $3 fee), under 3 free. Parking $20 ahead, or free on Old Austin Rd until it fills. The ticket site lists it closed Christmas and New Year’s Day.',u:'https://sabgtx.org/exhibition/illuminate/'},
+{id:'wind',ok:['12-19','12-20','12-21','12-22','12-23','12-24','12-25','12-26','12-27','12-28','12-29','12-30','12-31'],win:[18,22],st:19,du:1.5,img:'img/wind.webp',d:null,p:'family',free:1,s:'Windcrest Light-Up',t:'Windcrest Light-Up',time:'Any evening through Dec 31',w:'Windcrest',n:'Neighborhood of decorated homes you drive through; maps for a donation.',u:'https://www.tpr.org/arts-culture/2026-11-23/holiday-lights-a-guide-to-20-displays-in-san-antonio'},
+{id:'uiw',ok:['12-19','12-20','12-21','12-22','12-23','12-24','12-25','12-26','12-27','12-28','12-29','12-30','12-31','01-01','01-02'],win:[18,22],st:19,du:1.5,img:'img/uiw.webp',d:null,p:'lights',free:1,s:'UIW Light the Way',t:'UIW Light the Way',time:'Any evening',w:'4301 Broadway',n:'Over a million lights across the UIW campus, near the Pearl. The festival was Nov 21; in past years the campus stayed lit for free self-guided walks into early January.',u:'https://uiw.edu/lighttheway'},
+{id:'tunnel',ok:['12-19','12-20','12-21','12-22','12-23','12-24','12-25','12-26','12-27','12-28','12-29','12-30','12-31','01-01','01-02'],win:[17.5,22],st:19,du:1.5,img:'img/tunnel.webp',d:null,p:'lights',s:'The Light Park drive-thru',t:'The Light Park drive-thru',time:'Nightly · gates open 5:30 PM · through Jan 3',w:'Nelson W. Wolff Stadium',n:'Mile-long drive-thru of synchronized lights; one ticket covers the car, priced by night (last year from $39.99 online, more at the gate and Christmas week). Mon–Thu tickets include unlimited laps.',u:'https://www.thelightpark.com'},
+{id:'missions',ok:['12-19','12-20','12-21','12-22','12-23','12-24','12-26','12-27','12-28','12-29','12-30','12-31','01-02'],win:[9,16],st:10,du:2.5,img:'img/missions.webp',d:null,p:'mission',free:1,s:'Mission San José',t:'Mission San José',time:'9 AM–5 PM · closed Dec 25 & Jan 1',w:'San Antonio Missions National Historical Park',n:'Free national park of 1700s Spanish missions; Mission San José is the largest and most restored. Grounds open sunrise to sunset, with a paved river trail (Mission Reach) between missions.',u:'https://www.nps.gov/saan/planyourvisit/hours.htm'},
+{id:'fbgrink',ok:['12-19','12-20','12-21','12-22','12-23','12-24','12-25','12-26','12-27','12-28','12-29','12-30','12-31','01-01','01-02'],win:[10,21],st:14,du:2,img:'img/rink.webp',d:null,p:'ice',s:'Eisbahn ice rink',t:'Eisbahn ice rink',time:'Hours on their 2026–27 calendar',w:'122 W Main St (Marktplatz), Fredericksburg',n:'Outdoor ice rink in the Kinder Halle pavilion on the town square. $20 full-day pass. Call (830) 307-0628 for holiday hours. Pairs with the Hill Country trip.',u:'https://www.heritageschool.org/eisbahn'},
+{id:'nativity',c:1,ok:['12-24'],win:[17,21],st:19,du:1,d:'12-24',p:'nativity',free:1,s:'Christmas Eve nativity',t:'Christmas Eve nativity',time:'Christmas Eve',w:'Home',n:'Read Luke 2 together and act out the nativity with Caden as a little shepherd; bathrobes and towels for costumes. Finish with a Christmas hymn.',u:'https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng'},
+{id:'pastores',ok:['12-19','12-20','12-21','12-22','12-23','12-24','12-25','12-26','12-27','12-28','12-29','12-30','12-31','01-01','01-02'],sl:[19],st:19,du:2,d:null,img:'img/missions.webp',p:'nativity',free:1,s:'Los Pastores shepherds’ play',t:'Los Pastores shepherds’ play',time:'2026 date not announced · usually a Saturday evening before Christmas, 7 PM',w:'Mission San José',n:'Free outdoor folk play by the Guadalupe Players, performed at Mission San José since 1947, following the shepherds’ journey to honor the Christ Child. If it’s Sat Dec 19 again, that’s the night Samuel & Sinai land.',u:'https://sanantonioreport.org/los-pastores-folk-play-takes-the-stage-at-mission-san-jose/'},
+{id:'austinfree',ok:['12-24', '12-25', '12-26', '12-27', '12-28', '12-29', '12-30', '12-31', '01-01'],win:[18,21],st:18,du:3,d:null,img:'img/st37.webp',p:'lights',free:1,s:'Austin free lights night',t:'Austin free lights night',time:'Dec 24–Jan 1 · evenings about 6–10 PM',w:'Austin · ~1h20 drive',n:'All free: spin under the 155-foot Zilker Holiday Tree (6–10 PM through Jan 1; no drive-up on Trail of Lights nights, so go Dec 24 or later), see Mozart’s lakeside Festival of Lights, then walk the homemade displays on 37th Street.',u:'https://austintexas.gov/department/zilker-holiday-tree'},
+{id:'lumin',ok:['12-19','12-20','12-21','12-22','12-23','12-26','12-27','12-28','12-29','12-30','12-31'],sl:[17.75,18,18.5,19,19.5],st:18,du:2,d:null,img:'img/lumin.webp',p:'garden',s:'Luminations',t:'Luminations',time:'Entry 5:45–7:45 PM · Dec 19–23, 26–31',w:'Southwest Austin',n:'Garden trails glowing with luminarias and lights at the Wildflower Center. $30 adults, $20 kids 3–12, 2 and under free; buy timed tickets ahead. Ends 9 PM; closed Dec 24–25.',u:'https://www.wildflower.org/luminations'},
+{id:'santas',ok:['12-19','12-20','12-21','12-22','12-23','12-24','12-25','12-26','12-27','12-28','12-29','12-30','12-31','01-01','01-02'],win:[18,22],st:18.5,du:1.5,d:null,img:'img/wind.webp',p:'lights',s:'Santa’s Ranch',t:'Santa’s Ranch',time:'6–10 PM Sun–Thu, 6–11 PM Fri–Sat · through Jan 3',w:'9561 I-35 N, New Braunfels · ~35 min',n:'A mile-long country road with 3 million+ lights and displays you drive through, open every night including holidays; hot chocolate and kettle corn at the end. $37 + tax per car.',u:'https://www.santasranch.com'},
+{id:'jones',ok:['12-19','12-20','12-21','12-22','12-23','12-24','12-25','12-26','12-27','12-28','12-29','12-30','12-31'],win:[18,22],st:18.5,du:1.5,d:null,img:'img/tunnel.webp',p:'lights',s:'Jones Christmas Ranch',t:'Jones Christmas Ranch',time:'6–10 PM (Fri–Sat to 11; Dec 20–22 to midnight) · through Dec 31',w:'Boerne · ~35 min',n:'4 million+ lights synchronized to music on your car radio, on a family ranch off I-10. $40 per car, $35 Dec 28–31.',u:'https://thejoneschristmasranch.com'},
+{id:'gruene',ok:['12-19','12-20','12-21','12-22','12-23','12-24','12-26','12-27','12-28','12-29','12-30','12-31','01-01','01-02'],win:[10,17],st:11,du:3,d:null,img:'img/gruene.webp',p:'road',free:1,s:'Gruene historic district',t:'Gruene historic district',time:'Daytime and evenings',w:'New Braunfels · ~35 min',n:'Free to wander: shops, the river and Gruene Hall, Texas’ oldest dance hall (1878). While you’re here: Cowboy Kringle photos Dec 19–21, the Gruene ice rink through Jan 4, Two Ton Tuesday shows Dec 23 & 30 (doors 7 PM) and free live music Jan 1, noon–8 PM.',u:'https://gruenetexas.com/holidays'},
+{id:'lockhart',ok:['12-19','12-20','12-21','12-22','12-23','12-24','12-26','12-27','12-28','12-29','12-30','12-31','01-02'],win:[11,14],st:11.5,du:1.5,d:null,img:'img/lockhart.webp',p:'road',s:'Lockhart BBQ lunch',t:'Lockhart BBQ lunch',time:'Lunch',w:'Lockhart · ~1 hr, on the way to Austin',n:'The “BBQ Capital of Texas”: Black’s, Kreuz Market or Smitty’s, sold by the pound. An easy stop on an Austin day.',u:'https://en.wikipedia.org/wiki/Lockhart,_Texas'},
+{id:'pearlrink',ok:['12-19', '12-20', '12-21', '12-22', '12-23', '12-24', '12-25', '12-26', '12-27', '12-28', '12-29', '12-30', '12-31', '01-01', '01-02'],win:[10,21],st:15,du:1,d:null,img:'img/pearl.jpg',p:'ice',s:'Pearl ice rink',t:'Pearl ice rink',time:'Through Jan 31 · last year Mon–Thu 3–10 PM, Fri–Sun 10 AM–10 PM',w:'Historic Pearl',n:'Real outdoor ice skating at the Pearl, open through Jan 31. Last year an hour of skating with skate rental was $20 off-peak or $28 peak, and it was open on Christmas Day. Pair it with the Pearl lights walk.',u:'https://atpearl.com/events'},
+];
+const DAYS=[];for(let i=0;i<21;i++){const dt=new Date(2026,11,13+i);DAYS.push({key:String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0'),dt,on:i>=6})}
+const lab=k=>{const x=DAYS.find(d=>d.key===k);return x?x.dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):''};
+let S={mv:{},pick:{},open:null,blk:{}};
+try{const r=JSON.parse(localStorage.getItem('xmas26v2')||'null');if(r)S=Object.assign(S,r)}catch(e){}
+for(const k in S.blk){const b=S.blk[k];if(b.s==null){const M={Morning:[8,12],Afternoon:[12,17],Evening:[17,22]}[b.time];b.s=M?M[0]:'all';b.e=M?M[1]:24}}
+for(const e of E){if(e.ok&&S.mv[e.id]&&!e.ok.includes(S.mv[e.id]))delete S.mv[e.id]}
+if(!S.vv){S.view='hour';S.vv=1}
+/* ---- shared sync: anyone with the link sees and edits the same plan ---- */
+const TOPIC='petersons-xmas26-c2bb4c6b8b1508fa',NT='https://ntfy.sh/'+TOPIC;
+let live=false,lastSent='',pubT=null;
+const note=t=>{const n=document.getElementById('sync');if(n)n.textContent=t};
+const snapOf=()=>({pick:S.pick,mv:S.mv,tm:S.tm||{},du:S.du||{},blk:S.blk});
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
+const zip=async s=>{if(s.length<3500||!window.CompressionStream)return s;const r=new Response(new Blob([s]).stream().pipeThrough(new CompressionStream('gzip')));return 'z:'+b64(new Uint8Array(await r.arrayBuffer()))};
+const unzip=async m=>{if(!m.startsWith('z:'))return m;const u=Uint8Array.from(atob(m.slice(2)),c=>c.charCodeAt(0));return await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text()};
+const parseMsg=async m=>{try{const o=JSON.parse(await unzip(m));return o&&o.v&&o.s?o:null}catch(e){return null}};
+const adopt=o=>{S.pick=o.s.pick||{};S.mv=o.s.mv||{};S.tm=o.s.tm||{};S.du=o.s.du||{};S.blk=o.s.blk||{};S.ts=o.v;lastSent=JSON.stringify(snapOf());try{localStorage.setItem('xmas26v2',JSON.stringify(S))}catch(e){}};
+const publish=async(v)=>{const body=await zip(JSON.stringify({v,s:snapOf()}));const r=await fetch(NT,{method:'POST',body});if(!r.ok)throw new Error(r.status)};
+const pushNow=async()=>{const j=JSON.stringify(snapOf());if(j===lastSent)return;lastSent=j;note('Saving…');try{await publish(S.ts);note('Synced for everyone')}catch(e){lastSent='';note('Couldn’t save to the shared plan; retrying…');setTimeout(pushNow,5000)}};
+const save=()=>{S.ts=Date.now();try{localStorage.setItem('xmas26v2',JSON.stringify(S))}catch(e){}if(!live)return;clearTimeout(pubT);pubT=setTimeout(pushNow,600)};
+const newest=async()=>{let best=null,bestT=0;try{const r=await fetch(NT+'/json?poll=1&since=all');const tx=await r.text();for(const l of tx.split('\n')){if(!l)continue;const m=JSON.parse(l);if(m.event!=='message')continue;const o=await parseMsg(m.message);if(o&&(!best||o.v>=best.v)){best=o;bestT=m.time}}}catch(e){throw e}return{best,bestT}};
+const sync=async()=>{const {best,bestT}=await newest();let base=null;if(!best){try{const r=await fetch('state.json?'+Date.now());if(r.ok)base=await r.json()}catch(e){}}
+const remote=best||base;
+if(remote&&(!S.ts||remote.v>S.ts)){adopt(remote);render()}
+const stale=!best||(Date.now()/1000-bestT>6*3600);
+if(S.ts&&(!remote||S.ts>remote.v)){lastSent='';live=true;await pushNow()}else if(stale&&S.ts){await publish(S.ts)}
+lastSent=JSON.stringify(snapOf())};
+(async()=>{note('Loading shared plan…');try{await sync();live=true;note('Synced for everyone')}catch(e){live=true;note('Offline: changes saved on this device');}
+const listen=()=>{const es=new EventSource(NT+'/sse?since='+Math.floor(Date.now()/1000));es.onmessage=async ev=>{try{const m=JSON.parse(ev.data);const o=await parseMsg(m.message);if(o&&o.v>(S.ts||0)){adopt(o);render();note('Synced for everyone')}}catch(e){}};es.onopen=()=>note('Synced for everyone')};listen();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync().then(()=>note('Synced for everyone')).catch(()=>{})})})();
+
+const dayOf=e=>(e.id in S.mv)?S.mv[e.id]:e.d;
+const onCal=e=>e.c||S.pick[e.id];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId=id=>E.find(e=>e.id===id);
+
+/* illustrations */
+const night=(a='#1b2350',b='#3a2a5a')=>`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="200" fill="url(#g)"/>`;
+const stars=()=>[[30,20],[80,40],[140,15],[220,30],[300,18],[360,42],[260,55],[110,62]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.4" fill="#fff" opacity=".8"/>`).join('');
+const BC=['#ffd54a','#ff5a5f','#4fd1a5','#6fb3ff','#ff9f43'];
+const bulbs=(y,amp=12,n=14)=>`<path d="M0 ${y} Q100 ${y+amp*2} 200 ${y} T400 ${y}" stroke="#2b2b2b" stroke-width="1.5" fill="none"/>`+Array.from({length:n},(_,i)=>{const x=(i+.5)*400/n,t=(x%200)/200,yy=y+(x<200?1:-1)*amp*4*t*(1-t);return `<circle cx="${x}" cy="${yy+4}" r="9" fill="${BC[i%5]}" opacity=".25"/><circle cx="${x}" cy="${yy+4}" r="4.5" fill="${BC[i%5]}"/>`}).join('');
+const tree=(x,y,s)=>`<path d="M${x} ${y-60*s} L${x+28*s} ${y} L${x-28*s} ${y}Z" fill="#1f5a42"/><rect x="${x-4*s}" y="${y}" width="${8*s}" height="${10*s}" fill="#5b3a29"/>`+[[-.4,.35],[.3,.5],[-.2,.75],[.5,.85],[0,.55],[-.6,.92]].map(([dx,dy],i)=>`<circle cx="${x+dx*24*s}" cy="${y-60*s+dy*60*s}" r="${2.4*s}" fill="${BC[i%5]}"/>`).join('');
+const ground=(c='#14233a')=>`<path d="M0 165 Q200 150 400 165 V200 H0Z" fill="${c}"/>`;
+const SC={
+plane:()=>`<rect width="400" height="200" fill="#bfe0f5"/><circle cx="330" cy="50" r="24" fill="#ffe08a"/><g fill="#fff"><ellipse cx="90" cy="60" rx="50" ry="14"/><ellipse cx="120" cy="52" rx="30" ry="14"/><ellipse cx="290" cy="140" rx="60" ry="15"/></g><g transform="translate(150 95) rotate(-12)"><rect x="0" y="-8" width="120" height="16" rx="8" fill="#fff" stroke="#2d4f8f" stroke-width="2"/><path d="M50 0 L80 -45 L92 -45 L75 0Z M50 0 L80 45 L92 45 L75 0Z M8 0 L0 -26 L12 -26 L22 0Z" fill="#2d4f8f"/></g>`,
+laser:()=>night('#0d0b1e','#22113a')+['#ff3dbb','#3df2ff','#7dff5a','#ffd23d','#a66bff','#ff3dbb','#3df2ff'].map((c,i)=>`<path d="M200 185 L${20+i*60} 0" stroke="${c}" stroke-width="12" opacity=".15"/><path d="M200 185 L${20+i*60} 0" stroke="${c}" stroke-width="3" opacity=".85"/>`).join('')+`<rect x="0" y="175" width="400" height="25" fill="#0a0814"/>`+Array.from({length:12},(_,i)=>`<circle cx="${20+i*33}" cy="178" r="11" fill="#0a0814"/>`).join(''),
+lights:()=>night()+stars()+ground()+tree(70,165,1.2)+tree(150,168,.8)+tree(330,166,1.4)+tree(250,168,.9)+bulbs(20),
+market:()=>night()+stars()+bulbs(30,10)+[[40,'#9b1d2e'],[160,'#1f5a42'],[280,'#c8922a']].map(([x,c])=>`<rect x="${x}" y="110" width="90" height="60" fill="#f4e6d6"/><path d="M${x-8} 112 L${x+45} 78 L${x+98} 112Z" fill="${c}"/><rect x="${x+10}" y="125" width="70" height="20" fill="#ffd88a"/>`).join('')+`<rect y="170" width="400" height="30" fill="#2a1f2a"/>`,
+ice:()=>`<rect width="400" height="200" fill="#d9f0ff"/>`+[[60,120,70,60],[150,90,100,90],[270,110,80,70]].map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#ecfaff" stroke="#8fc9ea" stroke-width="2"/><path d="M${x+8} ${y+10} l${w*.4} ${h*.6}" stroke="#fff" stroke-width="4" opacity=".9"/>`).join('')+`<path d="M150 90 Q200 30 250 90" fill="none" stroke="#a9dcf5" stroke-width="14"/>`+[[40,40],[340,50],[300,170],[110,40]].map(([x,y])=>`<g stroke="#6bb7e0" stroke-width="2.5" transform="translate(${x} ${y})"><path d="M-12 0H12M0-12V12M-8-8L8 8M-8 8L8-8"/></g>`).join(''),
+tree:()=>`<rect width="400" height="200" fill="#9b1d2e"/><rect y="165" width="400" height="35" fill="#7a1524"/>`+tree(200,165,2.3)+`<path d="M200 13 l6 13 14 1 -11 9 4 14 -13-8 -13 8 4-14 -11-9 14-1Z" fill="#ffd54a"/>`+[[110,145,40,'#c8922a'],[255,150,34,'#2d4f8f'],[300,140,44,'#1f5a42']].map(([x,y,s,c])=>`<rect x="${x}" y="${y}" width="${s}" height="${s*.6}" fill="${c}"/><rect x="${x+s/2-3}" y="${y}" width="6" height="${s*.6}" fill="#fff"/>`).join(''),
+road:()=>night('#2b2f6b','#e88a5a')+`<path d="M0 120 Q80 80 170 115 T400 105 V200 H0Z" fill="#3b5a3e"/><path d="M0 145 Q120 115 240 140 T400 135 V200 H0Z" fill="#2c4630"/><path d="M180 200 L205 120 L215 120 L260 200Z" fill="#444"/><path d="M208 200 L209 125" stroke="#ffd54a" stroke-width="2" stroke-dasharray="8 8"/>`+Array.from({length:9},(_,i)=>`<circle cx="${280+i*12}" cy="${108-i%3*3}" r="2.5" fill="${BC[i%5]}"/>`).join(''),
+park:()=>night()+stars()+`<g transform="translate(110 100)"><circle r="62" fill="none" stroke="#ffd54a" stroke-width="3"/>${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<path d="M0 0 L${62*Math.cos(a)} ${62*Math.sin(a)}" stroke="#ffd54a" stroke-width="1"/><circle cx="${62*Math.cos(a)}" cy="${62*Math.sin(a)}" r="5" fill="${BC[i%5]}"/>`}).join('')}<path d="M0 0 L-30 80 M0 0 L30 80" stroke="#ccc" stroke-width="4"/></g><path d="M200 180 Q240 40 280 150 T380 70" fill="none" stroke="#ff5a5f" stroke-width="5"/>`+ground('#101a2c'),
+zoo:()=>night('#2b2f6b','#c06a7a')+bulbs(40,14)+`<g fill="#e2a24b"><rect x="240" y="40" width="12" height="80" rx="5" transform="rotate(14 246 80)"/><ellipse cx="222" cy="125" rx="45" ry="22"/><ellipse cx="270" cy="38" rx="16" ry="9"/><rect x="195" y="135" width="8" height="40"/><rect x="242" y="135" width="8" height="40"/></g><g fill="#8a5a2b"><circle cx="210" cy="118" r="5"/><circle cx="232" cy="128" r="6"/><circle cx="250" cy="70" r="4"/></g>`+ground('#24203a'),
+drivein:()=>night('#0e1430','#1f2a55')+stars()+`<rect x="70" y="25" width="260" height="110" fill="#dfeeff"/><rect x="190" y="135" width="20" height="40" fill="#555"/>`+ground('#0a0f20')+`<path d="M40 175 h80 l10-20 h40 l15 20 h20 v14 H40Z" fill="#1b1b1b"/><circle cx="70" cy="190" r="8" fill="#333"/><circle cx="185" cy="190" r="8" fill="#333"/>`,
+fireworks:()=>night('#0c1029','#252b60')+[[100,70,'#ffd54a',45],[250,55,'#ff5a5f',55],[330,110,'#4fd1a5',35],[170,120,'#6fb3ff',30]].map(([x,y,c,r])=>`<g stroke="${c}" stroke-width="2.4" stroke-linecap="round">${Array.from({length:14},(_,i)=>{const a=i*Math.PI/7;return `<path d="M${x+r*.35*Math.cos(a)} ${y+r*.35*Math.sin(a)} L${x+r*Math.cos(a)} ${y+r*Math.sin(a)}"/>`}).join('')}</g>`).join('')+`<path d="M0 200 V170 h30 v-20 h20 v20 h40 v-45 h22 v45 h50 v-30 h25 v30 h60 l12-70 12 70 h40 v-25 h30 v25 h59 V200Z" fill="#080a18"/>`,
+river:()=>night()+stars()+`<rect y="130" width="400" height="70" fill="#123a5a"/>`+[60,150,250,340].map(x=>`<path d="M${x} 130 V60" stroke="#3a2b20" stroke-width="5"/><ellipse cx="${x}" cy="70" rx="30" ry="40" fill="#1f4a35"/>`+Array.from({length:10},(_,i)=>`<circle cx="${x-22+(i*13)%44}" cy="${40+i*7}" r="2" fill="#fff4c2"/>`).join('')+`<path d="M${x-20} 150 h40" stroke="#fff4c2" stroke-width="2" opacity=".5"/>`).join('')+`<path d="M110 130 Q200 70 290 130" fill="none" stroke="#c9a57a" stroke-width="10"/>`,
+family:()=>`<rect width="400" height="200" fill="#f7e9dc"/><path d="M110 170 V95 L200 40 L290 95 V170Z" fill="#fff" stroke="#9b1d2e" stroke-width="3"/><path d="M95 100 L200 32 L305 100" fill="none" stroke="#9b1d2e" stroke-width="8" stroke-linejoin="round"/><rect x="185" y="120" width="30" height="50" fill="#1f5a42"/><circle cx="200" cy="105" r="12" fill="none" stroke="#1f5a42" stroke-width="5"/><rect x="130" y="110" width="32" height="28" fill="#ffd88a"/><rect x="238" y="110" width="32" height="28" fill="#ffd88a"/>`+Array.from({length:11},(_,i)=>`<circle cx="${100+i*20}" cy="${100-Math.abs(5-i)*11+2}" r="4" fill="${BC[i%5]}"/>`).join('')+`<rect y="170" width="400" height="30" fill="#d9c3ae"/>`,
+cake:()=>`<rect width="400" height="200" fill="#fbe6ea"/><rect x="120" y="105" width="160" height="60" rx="8" fill="#fff" stroke="#9b1d2e" stroke-width="3"/><path d="M120 120 q20 15 40 0 t40 0 t40 0 t40 0" fill="none" stroke="#9b1d2e" stroke-width="5"/><rect x="100" y="165" width="200" height="10" rx="5" fill="#c8922a"/>`+[150,180,210,240].map((x,i)=>`<rect x="${x}" y="78" width="7" height="27" fill="${BC[i]}"/><path d="M${x+3.5} 62 q6 9 0 14 q-6-5 0-14Z" fill="#ffb703"/>`).join(''),
+garden:()=>night('#14213d','#2d1f45')+Array.from({length:26},(_,i)=>{const x=15+(i*53)%380,y=80+(i*37)%90,c=BC[i%5];return `<path d="M${x} 200 Q${x+5} ${y+40} ${x} ${y}" stroke="#2c6b4a" stroke-width="2" fill="none"/><circle cx="${x}" cy="${y}" r="9" fill="${c}" opacity=".35"/><circle cx="${x}" cy="${y}" r="4" fill="${c}"/>`}).join(''),
+mission:()=>`<rect width="400" height="200" fill="#a9d8f2"/><rect y="165" width="400" height="35" fill="#cfb68a"/><path d="M120 165 V80 Q160 60 170 40 Q200 20 230 40 Q240 60 280 80 V165Z" fill="#e8d4b0" stroke="#b08a5a" stroke-width="2"/><path d="M180 165 V125 a20 20 0 0 1 40 0 V165Z" fill="#6b4a2e"/><circle cx="200" cy="80" r="11" fill="#6b4a2e"/><rect x="290" y="60" width="40" height="105" fill="#e8d4b0" stroke="#b08a5a" stroke-width="2"/><path d="M286 60 L310 35 L334 60Z" fill="#b08a5a"/>`
+};
+SC.nativity=()=>night('#0b1238','#2a2560')+stars()+`<circle cx="300" cy="40" r="40" fill="#fff6c8" opacity=".18"/><path d="M300 14 L305 35 L326 40 L305 45 L300 70 L295 45 L274 40 L295 35Z" fill="#fff3b0"/><path d="M300 70 L250 150 L350 150Z" fill="#fff3b0" opacity=".08"/><path d="M0 175 Q200 160 400 175 V200 H0Z" fill="#141a3a"/><path d="M130 178 V118 L200 88 L270 118 V178Z" fill="#3a2a20"/><path d="M118 122 L200 82 L282 122" stroke="#5a4030" stroke-width="8" fill="none"/><rect x="145" y="126" width="110" height="52" fill="#ffcf70" opacity=".35"/><g fill="#120e1c"><path d="M165 178 Q163 150 175 140 Q186 146 186 178Z"/><circle cx="176" cy="138" r="7"/><path d="M225 178 L222 136 Q230 128 238 136 L236 178Z"/><circle cx="230" cy="128" r="7"/><path d="M244 120 L246 178" stroke="#120e1c" stroke-width="3"/><path d="M190 178 L194 162 L212 162 L216 178Z"/></g><ellipse cx="203" cy="160" rx="10" ry="4" fill="#fff3b0"/>`;
+const pic=(e,cls='pic')=>e.img?`<img class="${cls}" src="${e.img}" alt="${esc(e.t)}" style="object-fit:cover">`:`<svg class="${cls}" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: ${esc(e.t)}">${(SC[e.p]||SC.lights)()}</svg>`;
+
+const okDay=(e,k)=>!e.ok||e.ok.includes(k);
+const evSlots=e=>e.sl||(e.win?Array.from({length:(e.win[1]-e.win[0])*2+1},(_,i)=>e.win[0]+i/2):Array.from({length:(H1-H0)*2+1},(_,i)=>H0+i/2));
+const fmtT=x=>{const H=Math.floor(x)%24,m=Math.round((x%1)*60);return ((H+11)%12+1)+(m?':'+String(m).padStart(2,'0'):'')+(H<12?' AM':' PM')};
+const tSel=e=>`<select class="timesel" data-tm="${e.id}" aria-label="Start time">${evSlots(e).map(x=>`<option value="${x}"${stOf(e)===x?' selected':''}>${fmtT(x)}</option>`).join('')}</select>`;
+const opts=e=>`<option value="">Pick a day…</option>`+DAYS.filter(d=>d.on&&okDay(e,d.key)).map(d=>`<option value="${d.key}"${dayOf(e)===d.key?' selected':''}>${lab(d.key)}</option>`).join('');
+const tags=e=>`<div>${e.c?'<span class="tag t-conf">Confirmed</span>':'<span class="tag t-ev">Event</span>'}${e.mom?'<span class="tag t-mom">Mom’s pick</span>':''}${e.free?'<span class="tag t-free">Free</span>':''}</div>`;
+const info=e=>`${tags(e)}<div class="meta">${esc(e.time)}${e.w?' · '+esc(e.w):''}</div>${e.n?`<p>${esc(e.n)}</p>`:''}${e.u?`<p><a href="${e.u}" target="_blank" rel="noopener">Official site ↗</a></p>`:''}`;
+const evCtl=e=>e.c?'':`<div class="ctl"><select data-mv="${e.id}" aria-label="Day">${opts(e)}</select>${tSel(e)}</div>`;
+
+const pop=document.getElementById('pop'),scrim=document.getElementById('scrim');let anchor=null,popId=null;
+const place=()=>{if(!anchor||!popId)return;const r=anchor.getBoundingClientRect(),W=innerWidth,H=innerHeight,w=pop.offsetWidth,h=pop.offsetHeight;let x,y;
+if(W<700){x=Math.min(Math.max(12,r.left+r.width/2-w/2),W-w-12);y=r.bottom+8;if(y+h>H-12)y=r.top-h-8}else{x=r.right+12;if(x+w>W-12)x=r.left-w-12;if(x<12)x=Math.min(Math.max(12,r.left),W-w-12);y=Math.min(r.top-10,H-h-12)}
+pop.style.left=x+'px';pop.style.top=Math.max(12,y)+'px'};
+const openPop=(id,el)=>{const e=byId(id);popId=id;anchor=el;pop.innerHTML=`<button class="x" aria-label="Close">×</button>${pic(e)}<div class="pb"><h3>${esc(e.t)}</h3><div class="meta">${esc(lab(dayOf(e)))}</div>${info(e)}${evCtl(e)}</div>`;pop.classList.add('on');scrim.classList.add('on');place();pop.querySelector('.x').focus()};
+const cls=e=>e.f?'c-'+e.f:e.c?'c-conf':'c-ev';
+const showPop=(html,el)=>{popId='_';anchor=el;pop.innerHTML=`<button class="x" aria-label="Close">×</button>`+html;pop.classList.add('on');scrim.classList.add('on');place();const f=pop.querySelector('input')||pop.querySelector('.x');f.focus()};
+const blkForm=(k,el,s=9)=>showPop(`<form class="bf"><h3>Add to the plan</h3><select name="day" aria-label="Day">${DAYS.filter(d=>d.on).map(d=>`<option value="${d.key}"${d.key===k?' selected':''}>${lab(d.key)}</option>`).join('')}</select><select name="ty" aria-label="Type">${Object.entries(TY).map(([v,[l]])=>`<option value="${v}">${l}</option>`).join('')}</select><input name="label" placeholder="What (optional)" aria-label="What"><div class="row"><select name="s" aria-label="Start">${tOpts(s,1)}</select><select name="e" aria-label="End">${tOpts(Math.min(s+2,H1))}</select></div><button class="btn" type="submit">Save</button></form>`,el);
+const blkView=(id,el)=>{const b=S.blk[id];showPop(`<div class="bf"><h3>${esc(b.label)}</h3><div class="meta">${esc(TY[b.ty||'busy'][0])} · ${esc(lab(b.d))} · ${b.s==='all'?'All day':fmt(+b.s)+' – '+fmt(+b.e)}</div><button class="btn ghost" data-rmblk="${id}">Remove</button></div>`,el)};
+const closePop=()=>{pop.classList.remove('on');scrim.classList.remove('on');const a=anchor;popId=null;anchor=null;if(a&&document.body.contains(a))a.focus()};
+
+const PX=52,H0=6,H1=25;
+const fmt=x=>{const H=Math.floor(x)%24;return ((H+11)%12+1)+(x%1?':30':'')+(H<12?' AM':' PM')};
+const tOpts=(sel,all)=>(all?`<option value="all"${sel==='all'?' selected':''}>All day</option>`:'')+Array.from({length:(H1-H0)*2+1},(_,i)=>H0+i/2).map(x=>`<option value="${x}"${+sel===x?' selected':''}>${fmt(x)}</option>`).join('');
+const TY={meal:['Meal','FFE2EFDA'],church:['Church / Temple','FFE7E6E6'],cook:['Cooking / Prep','FFFCE4D6'],travel:['Travel / Airport','FFFFF2CC'],outing:['Outing / Activity','FFE4DFEC'],home:['Family time / Games / Movie','FFDDEBF7'],errand:['Errands / Shopping','FFFBE2EA'],work:['Work','FFECECEC'],busy:['Busy','FFFCE4D6']};
+const bcls=b=>b.ty&&b.ty!=='busy'?'k-'+b.ty:'c-blk';
+const duOf=e=>(S.du&&e.id in S.du)?S.du[e.id]:(e.du||1);
+const stOf=e=>(e.id in (S.tm||{}))?S.tm[e.id]:e.st;
+const lanes=items=>{items.sort((a,b)=>a.s-b.s||b.e-a.e);let cl=[],end=-1;const out=[];const flush=()=>{const L=[];cl.forEach(it=>{let i=L.findIndex(x=>x<=it.s);if(i<0){i=L.length;L.push(0)}L[i]=it.e;it.l=i});cl.forEach(it=>it.n=L.length);out.push(...cl);cl=[]};items.forEach(it=>{if(it.s>=end&&cl.length)flush();cl.push(it);end=Math.max(end,it.e)});if(cl.length)flush();return out};
+const WEEKS=[DAYS.filter(d=>d.key>='12-19'&&d.key<='12-26'),DAYS.filter(d=>d.key>='12-27'||d.key<='01-02'&&d.key.startsWith('01'))];
+const monthHTML=()=>`<div class="monthwrap"><div class="dow"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div><div class="cal">`+DAYS.map(d=>{if(!d.on)return `<div class="day off"><div class="dn"><span>${d.dt.getDate()}</span><small>${d.dt.toLocaleDateString('en-US',{weekday:'short'})}</small></div></div>`;
+const it=[...Object.entries(S.blk).filter(([,b])=>b.d===d.key).map(([id,b])=>({s:b.s==='all'?-1:+b.s,h:`<button class="chip ${bcls(b)}" data-blk="${id}">${b.s==='all'?'':`<b>${fmt(+b.s)} – ${fmt(+b.e)}</b>`}${esc(b.label)}</button>`})),
+...E.filter(e=>onCal(e)&&dayOf(e)===d.key).map(e=>{const s=stOf(e);return {s:s==null?-1:s,h:`<button class="chip ${cls(e)}" data-ev="${e.id}">${s==null?'':`<b>${fmt(s)}</b>`}${esc(e.s)}</button>`}})].sort((a,b)=>a.s-b.s);
+return `<div class="day${d.key==='12-25'?' xmas':''}" data-day="${d.key}"><div class="dn"><span>${d.dt.getDate()===1?'Jan 1':d.dt.getDate()}</span><span><small>${d.dt.toLocaleDateString('en-US',{weekday:'short'})}</small></span></div>${it.map(x=>x.h).join('')}</div>`}).join('')+`</div></div>`;
+const calHTML=()=>WEEKS.map((W,wi)=>{const n=W.length;
+const head=`<div class="hd gut" style="grid-column:1"></div>`+W.map(d=>`<div class="hd${d.key==='12-25'?' xmas':''}"><span>${d.dt.getDate()===1?'Jan 1':d.dt.toLocaleDateString('en-US',{month:'short',day:'numeric'})}<small>${d.dt.toLocaleDateString('en-US',{weekday:'long'})}</small></span></div>`).join('');
+const allday=`<div class="gut" style="padding-top:8px;position:sticky">all day</div>`+W.map(d=>{const ev=E.filter(e=>onCal(e)&&dayOf(e)===d.key&&stOf(e)==null);const bl=Object.entries(S.blk).filter(([,b])=>b.d===d.key&&b.s==='all');return `<div class="ad">${bl.map(([id,b])=>`<button class="chip ${bcls(b)}" data-blk="${id}">${esc(b.label)}</button>`).join('')}${ev.map(e=>`<button class="chip ${cls(e)}" data-ev="${e.id}">${esc(e.s)}</button>`).join('')}</div>`}).join('');
+const hrs=`<div class="gut" style="position:sticky;height:${(H1-H0)*PX}px">${Array.from({length:H1-H0},(_,i)=>`<span style="top:${i*PX}px">${i?fmt(H0+i):''}</span>`).join('')}</div>`;
+const cols=W.map(d=>{let it=E.filter(e=>onCal(e)&&dayOf(e)===d.key&&stOf(e)!=null).map(e=>({e,s:stOf(e),x:stOf(e)+duOf(e)}));it=it.map(o=>({...o,e2:o.e,s:o.s,e:Math.min(o.x,H1)}));
+const bl=Object.entries(S.blk).filter(([,b])=>b.d===d.key&&b.s!=='all').map(([id,b])=>({id,b,s:+b.s,e:Math.max(+b.e,+b.s+.5)}));
+const all=lanes([...it,...bl]);
+return `<div class="col" data-col="${d.key}" style="height:${(H1-H0)*PX}px">${all.map(o=>{const top=(o.s-H0)*PX+1,ht=Math.max((o.e-o.s)*PX-3,20),w=100/o.n,l=w*o.l;const pos=`top:${top}px;min-height:${ht}px;left:calc(${l}% + 2px);width:calc(${w}% - 4px)`;
+return o.b?`<button class="blob ${bcls(o.b)}" style="${pos}" data-blk="${o.id}"><span class="rh t"></span>${esc(o.b.label)}<small>${fmt(o.s)} – ${fmt(o.e)}</small><span class="rh b"></span></button>`:`<button class="blob ${cls(o.e2)}" style="${pos}" data-ev="${o.e2.id}"><span class="rh t"></span>${esc(o.e2.s)}<small>${fmtT(o.s)} – ${fmtT(o.e)}</small><span class="rh b"></span></button>`}).join('')}</div>`}).join('');
+return `${wi?'<h3 class="weekh">Dec 27 – Jan 2</h3>':''}<div class="tg"><div class="tgi" style="grid-template-columns:60px repeat(${n},minmax(96px,1fr))">${head}${allday}${hrs}${cols}</div></div>`}).join('');
+const placeDetail=()=>{const L=document.getElementById('bank');const o=L.querySelector('.idea.open');if(!o)return;const items=[...L.querySelectorAll('.idea')];const row=items.filter(x=>x.offsetTop===o.offsetTop);const e=byId(o.dataset.id);
+const det=document.createElement('div');det.className='ideadet';det.innerHTML=pic(e,'pic')+`<div><div class="whenbox"><select data-mv="${e.id}" aria-label="Day">${opts(e)}</select>${tSel(e)}</div>${info(e)}</div>`;row[row.length-1].after(det);
+const cols=getComputedStyle(L).gridTemplateColumns.split(' ').length,idx=row.indexOf(o);if(idx===0)det.style.borderTopLeftRadius='0';if(idx===cols-1||cols===1)det.style.borderTopRightRadius='0';if(cols===1)det.style.borderTopLeftRadius='0'};
+let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(S.open)render()},150)});
+const render=()=>{
+document.getElementById('cal').innerHTML=(S.view!=='month'?calHTML():monthHTML());document.querySelector('.vbar h3').textContent=S.view!=='month'?'Dec 19 – 26':'Dec 19 – Jan 2';document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',(S.view||'hour')===b.dataset.view));
+const L=E.filter(e=>!e.c).sort((a,b)=>(dayOf(a)||'99')>(dayOf(b)||'99')?1:-1).sort((a,b)=>{const f=k=>k?(k.startsWith('01')?'13'+k:k):'99';return f(dayOf(a))<f(dayOf(b))?-1:f(dayOf(a))>f(dayOf(b))?1:0});
+(document.getElementById('cnt')||{}).textContent=E.filter(e=>!e.c&&S.pick[e.id]&&dayOf(e)).length;
+document.getElementById('bank').innerHTML=L.map(e=>{const o=S.open===e.id,on=!!S.pick[e.id];return `<div class="idea${o?' open':''}${on?' on':''}" data-id="${e.id}">
+<label><input type="checkbox" data-chk="${e.id}" ${on?'checked':''} aria-label="Add ${esc(e.t)} to calendar"></label>
+<button data-open="${e.id}" aria-expanded="${o}"><span class="tx"><b>${esc(o?e.t:e.s)}</b><span class="ds">${esc(e.n||e.w)}</span></span><span class="when">${dayOf(e)?esc(lab(dayOf(e))):'any day'}</span></button>
+<div class="more"></div></div>`}).join('');placeDetail();
+if(popId==='_'){closePop()}else if(popId){const e=byId(popId);const el=document.querySelector(`[data-ev="${popId}"]`);if(onCal(e)&&el)openPop(popId,el);else closePop()}
+save()};
+const add=id=>{const e=byId(id);S.pick[id]=true;if(!dayOf(e))S.open=id;render()};
+document.addEventListener('click',ev=>{
+if(ev.target===scrim||ev.target.closest('.x'))return closePop();
+{const vb=ev.target.closest('[data-view]');if(vb){S.view=vb.dataset.view;return render()}}
+if(ev.target.classList&&ev.target.classList.contains('day')&&ev.target.dataset.day){return blkForm(ev.target.dataset.day,ev.target,9)}
+if(ev.target.classList&&ev.target.classList.contains('col')){const r=ev.target.getBoundingClientRect();const s=Math.min(H1-1,Math.max(H0,H0+Math.floor((ev.clientY-r.top)/PX*2)/2));return blkForm(ev.target.dataset.col,ev.target,s)}
+const t=ev.target.closest('[data-ev],[data-open],[data-add],[data-rm],[data-newblk],[data-blk],[data-rmblk]');if(!t)return;
+if(t.dataset.newblk)return blkForm(t.dataset.newblk,t);if(t.dataset.blk)return blkView(t.dataset.blk,t);if(t.dataset.rmblk){delete S.blk[t.dataset.rmblk];closePop();return render()}
+if(t.dataset.ev)openPop(t.dataset.ev,t);
+else if(t.dataset.open){S.open=S.open===t.dataset.open?null:t.dataset.open;render()}
+else if(t.dataset.add)add(t.dataset.add);
+else if(t.dataset.rm){delete S.pick[t.dataset.rm];render()}});
+document.addEventListener('change',ev=>{const t=ev.target;
+if(t.dataset.chk){t.checked?add(t.dataset.chk):(delete S.pick[t.dataset.chk],render())}
+else if(t.dataset.mv){S.mv[t.dataset.mv]=t.value||null;render()}
+else if(t.dataset.tm){(S.tm=S.tm||{})[t.dataset.tm]=+t.value;render()}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&popId)closePop()});
+addEventListener('resize',place);
+document.addEventListener('submit',ev=>{const f=ev.target.closest('.bf');if(!f)return;ev.preventDefault();const id='b'+Date.now();S.blk[id]={d:f.day.value,ty:f.ty.value,label:f.label.value.trim()||TY[f.ty.value][0],s:f.s.value,e:f.e.value};closePop();render()});
+const sn=document.getElementById('snow');sn.innerHTML=Array.from({length:60},()=>{const s=(Math.random()*3+1.5).toFixed(1);return `<i style="left:${(Math.random()*100).toFixed(1)}%;width:${s}px;height:${s}px;opacity:${(Math.random()*.5+.4).toFixed(2)};--dx:${(Math.random()*40-20).toFixed(0)}px;animation-duration:${(Math.random()*6+6).toFixed(1)}s;animation-delay:-${(Math.random()*12).toFixed(1)}s"></i>`}).join('');
+/* Excel export in Mom's layout */
+let XL=null,DL=null;
+(async()=>{try{DL=await window.claude?.use?.('downloads')}catch(e){}if(!DL)DL={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.download=filename;document.body.appendChild(a);a.click();a.remove()}};document.getElementById('xl').hidden=false;
+await new Promise(r=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';s.onload=r;s.onerror=r;document.head.appendChild(s)});XL=window.ExcelJS||null})();
+const FILL={'c-xmas':'FFF4CCCC','c-ss':'FFDDEBF7','c-ly':'FFFFF2CC','c-conf':'FFE7E6E6','c-ev':'FFE4DFEC','c-blk':'FFFCE4D6'};
+const buildXlsx=async()=>{const wb=new XL.Workbook();const W=DAYS.filter(d=>d.on),n=W.length;
+const ws=wb.addWorksheet('Christmas 2026',{pageSetup:{orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:1},views:[{showGridLines:false,state:'frozen',xSplit:1,ySplit:3}]});
+const thin=c=>({style:'thin',color:{argb:c}}),blk=thin('FF000000'),soft=thin('FFBFBFBF');
+ws.getColumn(1).width=10;for(let c=2;c<=n+1;c++)ws.getColumn(c).width=15;
+const t=ws.getCell(1,1);t.value='San Antonio Christmas 2026 with the Petersons';t.font={name:'Calibri',size:11};
+ws.getRow(2).height=34;
+W.forEach((d,i)=>{const a=ws.getCell(2,i+2);a.value=d.dt.toLocaleDateString('en-US',{weekday:'long'})+'\n'+d.dt.getDate()+'-'+d.dt.toLocaleDateString('en-US',{month:'short'});a.font={name:'Calibri',bold:true,size:11};a.alignment={horizontal:'center',vertical:'middle',wrapText:true};a.border={top:blk,bottom:blk,left:blk,right:blk}});
+const fillOf=f=>({type:'pattern',pattern:'solid',fgColor:{argb:f}});
+const put=(r1,r2,c,txt,f)=>{if(r2>r1)ws.mergeCells(r1,c,r2,c);const x=ws.getCell(r1,c);x.value=txt;x.fill=fillOf(f);x.alignment={wrapText:true,vertical:'middle',horizontal:'center'};x.font={name:'Calibri',size:10};x.border={top:soft,bottom:soft,left:soft,right:soft};const lines=String(txt).split('\n').reduce((n,l)=>n+Math.max(1,Math.ceil(l.length/17)),0),need=lines*13+6,span=r2-r1+1;for(let r=r1;r<=r2;r++){const row=ws.getRow(r);row.height=Math.max(row.height||16,need/span)}};
+const R0=4,SL=(H1-H0)*2;
+for(let k=0;k<SL;k++){const x=H0+k/2,r=ws.getRow(R0+k);r.height=16;if(k%2===0){const c=r.getCell(1);c.value=fmt(x).replace(/^(\d+)( )/,'$1:00 ');c.font={name:'Calibri',size:9,bold:true};c.alignment={vertical:'top',horizontal:'right'}}}
+ws.getCell(3,1).value='All day';ws.getCell(3,1).font={name:'Calibri',size:9,bold:true};ws.getCell(3,1).alignment={vertical:'middle',horizontal:'right'};ws.getRow(3).height=18;
+W.forEach((d,i)=>{const c=i+2;
+const ad=[...Object.values(S.blk).filter(b=>b.d===d.key&&b.s==='all').map(b=>({t:b.label,f:TY[b.ty||'busy'][1]})),...E.filter(e=>onCal(e)&&dayOf(e)===d.key&&stOf(e)==null).map(e=>({t:e.t,f:FILL[cls(e)]}))];
+let it=[...E.filter(e=>onCal(e)&&dayOf(e)===d.key&&stOf(e)!=null).map(e=>({s:stOf(e),e:Math.min(stOf(e)+duOf(e),H1),txt:e.s+'\n'+fmtT(stOf(e))+(e.w&&!e.c?'\n'+e.w.split(' · ')[0]:''),f:FILL[cls(e)]})),...Object.values(S.blk).filter(b=>b.d===d.key&&b.s!=='all').map(b=>({s:+b.s,e:Math.max(+b.e,+b.s+.5),txt:b.label,f:TY[b.ty||'busy'][1]}))].sort((x,y)=>x.s-y.s);
+const cl=[];it.forEach(o=>{const L=cl[cl.length-1];if(L&&o.s<L.e){L.e=Math.max(L.e,o.e);L.txt+='\n\n'+o.txt}else cl.push({...o})});
+let used=-1;cl.forEach(o=>{let r1=R0+Math.round((o.s-H0)*2),r2=R0+Math.ceil((o.e-H0)*2)-1;if(r1<=used)r1=used+1;if(r2<r1)r2=r1;put(r1,r2,c,o.txt,o.f);used=r2});
+if(ad.length)put(3,3,c,ad.map(x=>x.t).join('\n'),ad[0].f)});
+return wb.xlsx.writeBuffer()};
+document.getElementById('xl').addEventListener('click',async()=>{const b=document.getElementById('xl');if(!XL||!DL){b.textContent='Export unavailable here';return}
+try{const buf=await buildXlsx();await DL.save({filename:'San Antonio Christmas 2026.xlsx',data:buf})}catch(e){if(e&&e.code&&e.code!=='declined')b.textContent='Export failed — try again'}});
+
+/* drag blocks: edges resize, body moves (30-minute steps, across days) */
+let DR=null,justDragged=false;
+document.addEventListener('pointerdown',ev=>{const bl=ev.target.closest('.blob');if(!bl||ev.button)return;const rh=ev.target.closest('.rh');
+const id=bl.dataset.blk||bl.dataset.ev,isB=!!bl.dataset.blk;const x=isB?null:byId(id);if(!rh&&x&&x.c)return;
+let s,e;if(isB){const b=S.blk[id];s=+b.s;e=+b.e}else{s=stOf(x);e=Math.min(s+duOf(x),H1)}
+DR={bl,id,isB,mode:rh?(rh.classList.contains('t')?'top':'bot'):'move',s0:s,e0:e,s,e,x0:ev.clientX,y0:ev.clientY,grab:ev.clientY-bl.getBoundingClientRect().top,day:bl.parentElement.dataset.col,live:!!rh};
+if(rh){ev.preventDefault();bl.classList.add('dragging')}try{bl.setPointerCapture(ev.pointerId)}catch(_){}});
+document.addEventListener('pointermove',ev=>{if(!DR)return;if(!DR.live){if(Math.abs(ev.clientY-DR.y0)+Math.abs(ev.clientX-DR.x0)<6)return;DR.live=true;DR.bl.classList.add('dragging')}
+ev.preventDefault();const d=Math.round((ev.clientY-DR.y0)/PX*2)/2,len=DR.e0-DR.s0;
+if(DR.mode==='top')DR.s=Math.min(Math.max(H0,DR.s0+d),DR.e0-.5);else if(DR.mode==='bot')DR.e=Math.max(Math.min(H1,DR.e0+d),DR.s0+.5);
+else{DR.bl.style.pointerEvents='none';const col=document.elementsFromPoint(ev.clientX,ev.clientY).find(el=>el.classList&&el.classList.contains('col'));DR.bl.style.pointerEvents='';if(col){const rel=ev.clientY-col.getBoundingClientRect().top-DR.grab;DR.s=Math.min(Math.max(H0,H0+Math.round(rel/PX*2)/2),H1-len);DR.e=DR.s+len;if(col!==DR.bl.parentElement){col.appendChild(DR.bl);DR.bl.style.left='2px';DR.bl.style.width='calc(100% - 4px)'}DR.day=col.dataset.col}}
+DR.bl.style.top=((DR.s-H0)*PX+1)+'px';DR.bl.style.minHeight=Math.max((DR.e-DR.s)*PX-3,20)+'px';const sm=DR.bl.querySelector('small');if(sm)sm.textContent=fmt(DR.s)+' – '+fmt(DR.e)},{passive:false});
+document.addEventListener('pointerup',()=>{if(!DR)return;const D=DR;DR=null;if(!D.live)return;const moved=D.s!==D.s0||D.e!==D.e0||D.day!==D.bl.dataset.d0;justDragged=true;setTimeout(()=>justDragged=false,50);
+if(D.isB){Object.assign(S.blk[D.id],{s:D.s,e:D.e,d:D.day})}else{(S.tm=S.tm||{})[D.id]=D.s;(S.du=S.du||{})[D.id]=D.e-D.s;if(D.mode==='move'&&okDay(byId(D.id),D.day))S.mv[D.id]=D.day}render()});
+document.addEventListener('click',ev=>{if(justDragged){ev.stopPropagation();ev.preventDefault()}},true);
+
+render();
+}
+</script>
+</body>
+</html>
