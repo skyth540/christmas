@@ -65,6 +65,7 @@ button,select,input{font:inherit;color:inherit}:focus-visible{outline:3px solid 
 .lay{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:20px;align-items:start}
 .weekh{font-size:20px;margin:18px 0 8px}
 .vbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 8px}.vbar h3{font-size:22px}
+.col.nodrop{background:repeating-linear-gradient(135deg,rgba(0,0,0,.045) 0 6px,transparent 6px 12px)}
 .addtop{margin-left:auto;border:0;border-radius:99px;background:#1f6a4a;color:#fff;font-weight:700;font-size:14px;padding:8px 16px;min-height:38px;cursor:pointer}
 .vseg{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px;background:#fff}.vseg button{border:0;background:none;border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600;cursor:pointer;color:var(--mute);min-height:34px}.vseg button[aria-pressed=true]{background:#1f6a4a;color:#fff}
 .monthwrap .dow{margin-top:4px}.weekh:first-of-type{margin-top:6px}
@@ -379,12 +380,12 @@ const id=bl.dataset.blk||bl.dataset.ev,isB=!!bl.dataset.blk;const x=isB?null:byI
 let s,e;if(isB){const b=S.blk[id];s=+b.s;e=+b.e}else{s=stOf(x);e=Math.min(s+duOf(x),H1)}
 DR={bl,id,isB,mode:rh?(rh.classList.contains('t')?'top':'bot'):'move',s0:s,e0:e,s,e,x0:ev.clientX,y0:ev.clientY,grab:ev.clientY-bl.getBoundingClientRect().top,day:bl.parentElement.dataset.col,live:!!rh};
 if(rh){ev.preventDefault();bl.classList.add('dragging')}try{bl.setPointerCapture(ev.pointerId)}catch(_){}});
-document.addEventListener('pointermove',ev=>{if(!DR)return;if(!DR.live){if(Math.abs(ev.clientY-DR.y0)+Math.abs(ev.clientX-DR.x0)<6)return;DR.live=true;DR.bl.classList.add('dragging')}
+document.addEventListener('pointermove',ev=>{if(!DR)return;if(!DR.live){if(Math.abs(ev.clientY-DR.y0)+Math.abs(ev.clientX-DR.x0)<6)return;DR.live=true;DR.bl.classList.add('dragging');if(!DR.isB&&DR.mode==='move'){const x=byId(DR.id);document.querySelectorAll('.col[data-col]').forEach(c=>{if(!okDay(x,c.dataset.col))c.classList.add('nodrop')})}}
 ev.preventDefault();const d=Math.round((ev.clientY-DR.y0)/PX*2)/2,len=DR.e0-DR.s0;
 if(DR.mode==='top')DR.s=Math.min(Math.max(H0,DR.s0+d),DR.e0-.5);else if(DR.mode==='bot')DR.e=Math.max(Math.min(H1,DR.e0+d),DR.s0+.5);
-else{DR.bl.style.pointerEvents='none';const col=document.elementsFromPoint(ev.clientX,ev.clientY).find(el=>el.classList&&el.classList.contains('col'));DR.bl.style.pointerEvents='';if(col){const rel=ev.clientY-col.getBoundingClientRect().top-DR.grab;DR.s=Math.min(Math.max(H0,H0+Math.round(rel/PX*2)/2),H1-len);DR.e=DR.s+len;if(col!==DR.bl.parentElement){col.appendChild(DR.bl);DR.bl.style.left='2px';DR.bl.style.width='calc(100% - 4px)'}DR.day=col.dataset.col}}
+else{DR.bl.style.pointerEvents='none';const col=document.elementsFromPoint(ev.clientX,ev.clientY).find(el=>el.classList&&el.classList.contains('col')&&!el.classList.contains('nodrop'));DR.bl.style.pointerEvents='';if(col){const rel=ev.clientY-col.getBoundingClientRect().top-DR.grab;DR.s=Math.min(Math.max(H0,H0+Math.round(rel/PX*2)/2),H1-len);DR.e=DR.s+len;if(col!==DR.bl.parentElement){col.appendChild(DR.bl);DR.bl.style.left='2px';DR.bl.style.width='calc(100% - 4px)'}DR.day=col.dataset.col}}
 DR.bl.style.top=((DR.s-H0)*PX+1)+'px';DR.bl.style.minHeight=Math.max((DR.e-DR.s)*PX-3,20)+'px';const sm=DR.bl.querySelector('small');if(sm)sm.textContent=fmt(DR.s)+' – '+fmt(DR.e)},{passive:false});
-document.addEventListener('pointerup',()=>{if(!DR)return;const D=DR;DR=null;if(!D.live)return;const moved=D.s!==D.s0||D.e!==D.e0||D.day!==D.bl.dataset.d0;justDragged=true;setTimeout(()=>justDragged=false,50);
+document.addEventListener('pointerup',()=>{if(!DR)return;const D=DR;DR=null;document.querySelectorAll('.nodrop').forEach(c=>c.classList.remove('nodrop'));if(!D.live)return;const moved=D.s!==D.s0||D.e!==D.e0||D.day!==D.bl.dataset.d0;justDragged=true;setTimeout(()=>justDragged=false,50);
 if(D.isB){Object.assign(S.blk[D.id],{s:D.s,e:D.e,d:D.day})}else{(S.tm=S.tm||{})[D.id]=D.s;(S.du=S.du||{})[D.id]=D.e-D.s;if(D.mode==='move'&&okDay(byId(D.id),D.day))S.mv[D.id]=D.day}render()});
 document.addEventListener('click',ev=>{if(justDragged){ev.stopPropagation();ev.preventDefault()}},true);
 
