@@ -214,7 +214,7 @@ if(!S.vv){S.view='hour';S.vv=1}
 /* ---- shared sync: anyone with the link sees and edits the same plan ---- */
 /*k*/const TOPIC='petersons-xmas26-c2bb4c6b8b1508fa',NT='https://ntfy.sh/'+TOPIC;
 let live=false,lastSent='',pubT=null,known=null;
-known=null;const note=t=>{const n=document.getElementById('sync');if(n)n.textContent=t};
+known=null;const note=t=>{const n=document.getElementById('sync');if(n)n.textContent=/^(Synced|Saving|Loading)/.test(t)?'':t};
 const snapOf=()=>({pick:S.pick,mv:S.mv,tm:S.tm||{},du:S.du||{},blk:S.blk});known=JSON.stringify(snapOf());
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
 const zip=async s=>{if(s.length<3500||!window.CompressionStream)return s;const r=new Response(new Blob([s]).stream().pipeThrough(new CompressionStream('gzip')));return 'z:'+b64(new Uint8Array(await r.arrayBuffer()))};
