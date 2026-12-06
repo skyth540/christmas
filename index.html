@@ -295,7 +295,7 @@ const tags=e=>`<div>${e.c?'<span class="tag t-conf">Confirmed</span>':'<span cla
 const info=e=>`${tags(e)}<div class="meta">${esc(e.time)}${e.w?' · '+esc(e.w):''}</div>${e.n?`<p>${esc(e.n)}</p>`:''}${e.u?`<p><a href="${e.u}" target="_blank" rel="noopener">Official site ↗</a></p>`:''}`;
 const PPL=['Samuel','Sinai','Thea','Mom','Dad','Lyndsey','Andrea','Jesse','Caden'],INI={Samuel:'Sa',Sinai:'Si',Thea:'T',Mom:'M',Dad:'D',Lyndsey:'L',Andrea:'A',Jesse:'J',Caden:'C'};
 const whoOf=t=>t.startsWith('b:')?(S.blk[t.slice(2)]||{}).who||[]:((S.who||{})[t.slice(2)]||[]);
-const PC={Samuel:'#6c757d',Sinai:'#7048e8',Mom:'#d6336c',Dad:'#2b8a3e',Lyndsey:'#e8590c',Andrea:'#0c8599',Jesse:'#1c7ed6',Thea:'#e0a100',Caden:'#8d6e63'};
+const PC={Samuel:'#6c757d',Sinai:'#7048e8',Mom:'#d6336c',Dad:'#2b8a3e',Lyndsey:'#e8590c',Andrea:'#4dabf7',Jesse:'#1c7ed6',Thea:'#e0a100',Caden:'#8d6e63'};
 const whoTag=l=>l&&l.length?`<span class="who">${l.length===PPL.length?'<i class="ev">Everyone</i>':l.map(n=>`<i style="background:${PC[n]}" title="${n}">${INI[n]}</i>`).join('')}</span>`:'';
 const SW=['c92a2a','e8590c','e0a100','2b8a3e','0c8599','1c7ed6','7048e8','d6336c','8d6e63','495057'];
 const colOf=t=>t.startsWith('b:')?(S.blk[t.slice(2)]||{}).col:((S.col||{})[t.slice(2)]);
