@@ -20,6 +20,8 @@ h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1
 .band{padding:clamp(20px,3vw,40px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
 button,select,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.key{position:relative}.hb{position:relative;display:inline-block;margin-left:10px;vertical-align:middle}.hbb{border:0;background:none;cursor:pointer;padding:5px 4px;display:flex;flex-direction:column;gap:3px;border-radius:6px}.hbb:hover{background:rgba(0,0,0,.06)}.hbb i{display:block;width:16px;height:2px;background:var(--mute);border-radius:2px}
+.hbm{position:absolute;right:0;top:calc(100% + 6px);width:270px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.14);padding:10px;z-index:60;text-align:left;font-size:14px}.hbm h4{margin:2px 4px 4px;font-size:14px}.hbm p{margin:0 4px 8px;color:var(--mute);font-size:12px}.hbm ul{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto}.hbm li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 4px;border-top:1px solid #f1ebe8}.hbm li small{color:var(--mute)}.hbm li button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer}.hbm li button.sure{background:#a3253a;border-color:#a3253a;color:#fff}
 </style>
 </head>
 <body>
@@ -116,7 +118,7 @@ button,select,input{font:inherit;color:inherit}:focus-visible{outline:3px solid 
 .sync{margin-left:auto;font-size:12px;color:var(--mute)}.xl{margin-left:12px;border:0;background:none;padding:2px 0;font-size:12px;color:var(--mute);text-decoration:underline;cursor:pointer}.xl:hover{color:var(--ink)}
 </style>
 <section class="band calband"><div class="wrap">
-  <div class="key"><span class="sync" id="sync"></span><button class="xl" id="xl" hidden>Export to Excel</button>
+  <div class="key"><span class="sync" id="sync"></span><button class="xl" id="xl" hidden>Export to Excel</button><span class="hb"><button class="hbb" id="hbb" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button><div class="hbm" id="hbm" hidden></div></span>
   <p><b>Add a plan:</b> click an empty time (or + Add). <b>Change it:</b> click it to edit the name and notes; drag it to move it, or drag its bottom edge to make it longer. Everyone with this link sees the same calendar.</p></div>
   <div class="mealbar"><div class="mh"><b>Meals to plan</b> <span>drag a dish onto the calendar · names itself breakfast (before 10), lunch (11–3), dinner (4+)</span></div><div class="food" id="food"></div></div>
   <div class="vbar"><h3>Dec 19 – Jan 2</h3><div class="vseg" role="group" aria-label="Calendar view"><button data-view="hour">Hourly</button><button data-view="month">Daily</button></div><button class="addtop" data-newblk="12-19">+ Add</button></div>
@@ -431,6 +433,21 @@ document.addEventListener('click',ev=>{if(justDragged){ev.stopPropagation();ev.p
 
 render();
 }
+
+/* ---- daily backups (from the repo's saved copies of the plan) ---- */
+(()=>{const btn=document.getElementById('hbb'),menu=document.getElementById('hbm');if(!btn)return;
+const tz='America/Chicago';const dayKey=d=>d.toLocaleDateString('en-CA',{timeZone:tz});
+const dayLbl=d=>d.toLocaleDateString('en-US',{timeZone:tz,weekday:'short',month:'short',day:'numeric'}),timeLbl=d=>d.toLocaleTimeString('en-US',{timeZone:tz,hour:'numeric',minute:'2-digit'});
+let list=null;
+const load=async()=>{menu.innerHTML='<h4>Daily backups</h4><p>Loading…</p>';try{const r=await fetch('https://api.github.com/repos/skyth540/christmas/commits?path=state.json&per_page=100');if(!r.ok)throw 0;const cs=await r.json();const by={};for(const c of cs){const d=new Date(c.commit.committer.date);const k=dayKey(d);if(!by[k])by[k]={sha:c.sha,d}}list=Object.values(by).sort((a,b)=>b.d-a.d);show()}catch(e){menu.innerHTML='<h4>Daily backups</h4><p>Couldn’t load backups right now. Try again in a bit.</p>'}};
+const show=()=>{menu.innerHTML=`<h4>Daily backups</h4><p>The plan is saved automatically every few hours. Restoring replaces the calendar for everyone.</p><ul>${list.length?list.map((b,i)=>`<li><span>${dayLbl(b.d)} <small>${timeLbl(b.d)}</small></span><button data-rs="${i}">Restore</button></li>`).join(''):'<li>No backups yet</li>'}</ul>`};
+btn.addEventListener('click',e=>{e.stopPropagation();const open=menu.hidden;menu.hidden=!open;btn.setAttribute('aria-expanded',open);if(open)load()});
+document.addEventListener('click',e=>{if(!menu.hidden&&!e.target.closest('.hb')){menu.hidden=true;btn.setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){menu.hidden=true;btn.setAttribute('aria-expanded','false')}});
+menu.addEventListener('click',async e=>{const b=e.target.closest('[data-rs]');if(!b)return;e.stopPropagation();
+if(!b.classList.contains('sure')){menu.querySelectorAll('.sure').forEach(x=>{x.classList.remove('sure');x.textContent='Restore'});b.classList.add('sure');b.textContent='Click to confirm';return}
+b.textContent='Restoring…';try{const it=list[+b.dataset.rs];const o=await (await fetch(`https://raw.githubusercontent.com/skyth540/christmas/${it.sha}/state.json`)).json();adopt({v:Date.now(),s:o.s});lastSent='';render();await pushNow();menu.hidden=true;btn.setAttribute('aria-expanded','false');if(typeof toastMsg==='function')toastMsg('Restored the '+dayLbl(it.d)+' backup')}catch(err){b.textContent='Failed, try again';b.classList.remove('sure')}});
+})();
 </script>
 </body>
 </html>
